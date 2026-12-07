@@ -1,0 +1,3 @@
+# Copy this file to config/application.properties (same folder) and put your PostgreSQL password in it.
+# config/application.properties is git-ignored, so the password never reaches GitHub.
+spring.datasource.password=YOUR_POSTGRES_PASSWORD
