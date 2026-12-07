@@ -4,6 +4,8 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Paint;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
@@ -15,11 +17,17 @@ import org.osmdroid.views.CustomZoomButtonsController;
 import org.osmdroid.views.MapView;
 import org.osmdroid.views.overlay.Marker;
 import org.osmdroid.views.overlay.Polygon;
-import org.osmdroid.views.overlay.TilesOverlay;
 
 /** OpenStreetMap (osmdroid) helpers: dark-styled map, zone circles, numbered and dot markers. */
 public final class MapUtil {
     private MapUtil() {}
+
+    /** Turns the standard light map tiles into a navy "night" map that matches the app's theme. */
+    private static final ColorMatrixColorFilter DARK_TILES = new ColorMatrixColorFilter(new ColorMatrix(new float[]{
+            -0.70f, 0, 0, 0, 200,   // invert, then pull towards navy
+            0, -0.70f, 0, 0, 215,
+            0, 0, -0.62f, 0, 235,
+            0, 0, 0, 1, 0}));
 
     /** Chicago Loop: the centre of the imported data. */
     public static final GeoPoint DEFAULT_CENTER = new GeoPoint(41.8800, -87.6400);
@@ -28,7 +36,7 @@ public final class MapUtil {
         map.setTileSource(TileSourceFactory.MAPNIK);
         map.setMultiTouchControls(true);
         map.getZoomController().setVisibility(CustomZoomButtonsController.Visibility.NEVER);
-        map.getOverlayManager().getTilesOverlay().setColorFilter(TilesOverlay.INVERTED_COLORS); // dark map
+        map.getOverlayManager().getTilesOverlay().setColorFilter(DARK_TILES);
         map.setTilesScaledToDpi(true);
         map.getController().setZoom(zoom);
         map.getController().setCenter(center);
