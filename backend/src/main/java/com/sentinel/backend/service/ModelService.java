@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sentinel.backend.config.ApiException;
 import com.sentinel.backend.domain.Hotspot;
 import com.sentinel.backend.domain.ModelRun;
+import com.sentinel.backend.ml.Elbow;
 import com.sentinel.backend.ml.GeoUtil;
 import com.sentinel.backend.ml.KMeans;
 import com.sentinel.backend.ml.RiskForecaster;
@@ -35,7 +36,7 @@ import java.util.*;
 public class ModelService {
     private static final Logger log = LoggerFactory.getLogger(ModelService.class);
 
-    static final int[] K_CANDIDATES = {6, 8, 10, 12, 14, 16, 18, 20};
+    static final int[] K_CANDIDATES = {4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28};
     static final double BETA = 2.0;          // smoothing strength, in pseudo-weeks
     static final int MIN_RECORDS = 300;
     static final int TEST_DAYS = 28;         // most recent 4 weeks are held out to evaluate the forecaster
@@ -124,22 +125,37 @@ public class ModelService {
             if (times[i].isAfter(max)) max = times[i];
         }
 
-        // --- 1) K-means: try each candidate k, keep the best silhouette
+        // --- 1) K-means: fit every candidate k, choose k by the elbow of the inertia curve,
+        //        and report each k's silhouette score as a quality check.
         Map<String, Double> kScores = new LinkedHashMap<>();
-        KMeans.Result best = null;
-        double bestScore = -2;
+        Map<String, Double> kInertia = new LinkedHashMap<>();
+        List<KMeans.Result> fits = new ArrayList<>();
+        List<Integer> tried = new ArrayList<>();
+        List<Double> silhouettes = new ArrayList<>();
         for (int k : K_CANDIDATES) {
             if (k * 20 > n) break; // need a reasonable number of crimes per zone
-            KMeans.Result res = KMeans.fit(pts, k, 60, 42);
+            KMeans.Result res = KMeans.fit(pts, k, 80, 42);
             double s = Silhouette.sampled(pts, res.labels(), k, 2000, 7);
+            fits.add(res);
+            tried.add(k);
+            silhouettes.add(s);
             kScores.put(String.valueOf(k), round(s, 4));
+            kInertia.put(String.valueOf(k), round(res.inertia(), 1));
             log.info("  k={} silhouette={} inertia={}", k, round(s, 4), round(res.inertia(), 1));
-            if (s > bestScore) {
-                bestScore = s;
-                best = res;
-            }
         }
-        if (best == null) best = KMeans.fit(pts, Math.max(2, n / 50), 60, 42);
+        KMeans.Result best;
+        double bestScore;
+        if (fits.isEmpty()) {
+            best = KMeans.fit(pts, Math.max(2, n / 50), 80, 42);
+            bestScore = Silhouette.sampled(pts, best.labels(), best.k(), 2000, 7);
+        } else {
+            int[] ks = tried.stream().mapToInt(Integer::intValue).toArray();
+            double[] inertias = fits.stream().mapToDouble(KMeans.Result::inertia).toArray();
+            int knee = Elbow.knee(ks, inertias);
+            best = fits.get(knee);
+            bestScore = silhouettes.get(knee);
+            log.info("  elbow of the inertia curve at k={} (silhouette {})", ks[knee], round(bestScore, 4));
+        }
         int k = best.k();
         int[] labels = best.labels();
 
@@ -178,6 +194,7 @@ public class ModelService {
         }
         try {
             run.kScoresJson = json.writeValueAsString(kScores);
+            run.kInertiaJson = json.writeValueAsString(kInertia);
             run.ratesJson = json.writeValueAsString(forecaster.rates());
         } catch (Exception e) {
             throw new IllegalStateException(e);
@@ -319,15 +336,20 @@ public class ModelService {
     }
 
     public ModelSummary summary(ModelRun r) {
-        Map<String, Double> kScores = Map.of();
-        try {
-            if (r.kScoresJson != null) kScores = json.readValue(r.kScoresJson, new TypeReference<LinkedHashMap<String, Double>>() {});
-        } catch (Exception ignored) {
-            // leave empty
-        }
+        Map<String, Double> kScores = readMap(r.kScoresJson);
+        Map<String, Double> kInertia = readMap(r.kInertiaJson);
         return new ModelSummary(r.version, r.k, r.silhouette, r.trainedRecords, r.weeksOfData, r.dataFrom, r.dataTo,
                 r.trainedAt, r.trainedBy, r.trainingMillis, r.forecastMae, r.baselineMae, r.improvementPct,
-                r.testCrimes, kScores);
+                r.testCrimes, kScores, kInertia);
+    }
+
+    private Map<String, Double> readMap(String text) {
+        try {
+            if (text != null) return json.readValue(text, new TypeReference<LinkedHashMap<String, Double>>() {});
+        } catch (Exception ignored) {
+            // fall through
+        }
+        return Map.of();
     }
 
     public List<ModelSummary> history() {

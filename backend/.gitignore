@@ -4,3 +4,5 @@ build/
 *.iml
 out/
 config/application.properties
+logs/
+local.properties

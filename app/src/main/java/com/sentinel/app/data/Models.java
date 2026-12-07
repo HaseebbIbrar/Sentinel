@@ -152,7 +152,8 @@ public final class Models {
         public double silhouette, weeksOfData, forecastMae, baselineMae, improvementPct;
         public String dataFrom, dataTo, trainedAt, trainedBy;
         public long trainingMillis;
-        public Map<String, Double> kScores;
+        public Map<String, Double> kScores;   // silhouette per k tried
+        public Map<String, Double> kInertia;  // K-means inertia per k (elbow curve)
     }
 
     public static class StationStat {

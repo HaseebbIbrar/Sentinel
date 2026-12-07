@@ -64,6 +64,8 @@ public class OpenDataImporter {
 
     /** Downloads up to max-records crimes from the last `days` days inside the configured area. */
     public int importRecent() {
+        // ids already stored, so a top-up import never duplicates (and paging overlaps are skipped)
+        java.util.Set<String> seen = new java.util.HashSet<>(records.findExternalIds());
         String since = LocalDateTime.now().minusDays(days).truncatedTo(ChronoUnit.SECONDS)
                 .format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
         String where = String.format(Locale.US,
@@ -79,7 +81,7 @@ public class OpenDataImporter {
             String url = ENDPOINT
                     + "?$select=" + enc("id,date,primary_type,description,location_description,arrest,latitude,longitude")
                     + "&$where=" + enc(where)
-                    + "&$order=" + enc("date DESC")
+                    + "&$order=" + enc("date DESC,id ASC") // unique order: stable pages
                     + "&$limit=" + limit
                     + "&$offset=" + offset;
             try {
@@ -87,7 +89,7 @@ public class OpenDataImporter {
                         .timeout(Duration.ofMinutes(3))
                         .header("Accept", "application/json")
                         .GET().build();
-                HttpResponse<String> res = http.send(req, HttpResponse.BodyHandlers.ofString());
+                HttpResponse<String> res = sendWithRetry(http, req);
                 if (res.statusCode() != 200) {
                     log.warn("Open-data portal answered HTTP {}: {}", res.statusCode(), abbreviate(res.body()));
                     break;
@@ -96,11 +98,11 @@ public class OpenDataImporter {
                 List<CrimeRecord> batch = new ArrayList<>(arr.size());
                 for (JsonNode n : arr) {
                     CrimeRecord r = toRecord(n);
-                    if (r != null) batch.add(r);
+                    if (r != null && seen.add(r.externalId)) batch.add(r);
                 }
-                tx.executeWithoutResult(s -> records.saveAll(batch));
+                if (!batch.isEmpty()) tx.executeWithoutResult(s -> records.saveAll(batch));
                 total += batch.size();
-                log.info("  imported {} records so far", total);
+                log.info("  page at offset {}: {} rows, {} new; {} imported so far", offset, arr.size(), batch.size(), total);
                 if (arr.size() < limit) break; // last page
             } catch (Exception e) {
                 log.warn("Import stopped after {} records: {}", total, e.toString());
@@ -109,6 +111,21 @@ public class OpenDataImporter {
         }
         log.info("Import finished: {} crime records", total);
         return total;
+    }
+
+    /** The portal throttles bursts (HTTP 429/503): wait and retry a few times before giving up. */
+    private HttpResponse<String> sendWithRetry(HttpClient http, HttpRequest req) throws Exception {
+        long waitMs = 5000;
+        HttpResponse<String> res = null;
+        for (int attempt = 1; attempt <= 5; attempt++) {
+            res = http.send(req, HttpResponse.BodyHandlers.ofString());
+            int code = res.statusCode();
+            if (code != 429 && code != 502 && code != 503 && code != 504) return res;
+            log.info("  portal busy (HTTP {}), retrying in {} s (attempt {}/5)", code, waitMs / 1000, attempt);
+            Thread.sleep(waitMs);
+            waitMs *= 2;
+        }
+        return res;
     }
 
     private CrimeRecord toRecord(JsonNode n) {

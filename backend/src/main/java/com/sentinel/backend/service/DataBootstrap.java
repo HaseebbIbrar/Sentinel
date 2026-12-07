@@ -1,6 +1,7 @@
 package com.sentinel.backend.service;
 
 import com.sentinel.backend.domain.AppUser;
+import com.sentinel.backend.domain.RecordSource;
 import com.sentinel.backend.domain.Role;
 import com.sentinel.backend.domain.Station;
 import com.sentinel.backend.repo.CrimeRecordRepository;
@@ -32,11 +33,13 @@ public class DataBootstrap implements ApplicationRunner {
     private final ModelService models;
     private final boolean importEnabled;
     private final boolean seedDemoUsers;
+    private final int importTarget;
 
     public DataBootstrap(StationRepository stations, UserRepository users, CrimeRecordRepository records,
                          PasswordEncoder encoder, OpenDataImporter importer, ModelService models,
                          @Value("${sentinel.import.enabled:true}") boolean importEnabled,
-                         @Value("${sentinel.seed-demo-users:true}") boolean seedDemoUsers) {
+                         @Value("${sentinel.seed-demo-users:true}") boolean seedDemoUsers,
+                         @Value("${sentinel.import.max-records:60000}") int importTarget) {
         this.stations = stations;
         this.users = users;
         this.records = records;
@@ -45,6 +48,7 @@ public class DataBootstrap implements ApplicationRunner {
         this.models = models;
         this.importEnabled = importEnabled;
         this.seedDemoUsers = seedDemoUsers;
+        this.importTarget = importTarget;
     }
 
     @Override
@@ -52,9 +56,13 @@ public class DataBootstrap implements ApplicationRunner {
         if (stations.count() == 0) seedStations();
         if (seedDemoUsers && users.count() == 0) seedUsers();
 
-        if (importEnabled && records.count() == 0) importer.importRecent();
+        // Import (or top up, if an earlier import was cut short) the historical records.
+        int added = 0;
+        if (importEnabled && records.countBySource(RecordSource.OPEN_DATA) < importTarget * 0.9) {
+            added = importer.importRecent();
+        }
 
-        if (!models.loadActive()) {
+        if (added > 0 || !models.loadActive()) {
             long n = records.count();
             if (n >= 300) {
                 models.train("system (first start)");

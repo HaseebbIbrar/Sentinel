@@ -37,6 +37,9 @@ public class ModelRun {
     public String kScoresJson;     // {"8":0.41,"10":0.39,...} silhouette per candidate k
 
     @Column(columnDefinition = "text")
+    public String kInertiaJson;    // {"8":28427.0,...} K-means inertia per candidate k (elbow curve)
+
+    @Column(columnDefinition = "text")
     public String ratesJson;       // forecaster rates[k][168]
 
     public boolean active;

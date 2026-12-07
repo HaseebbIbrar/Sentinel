@@ -23,8 +23,9 @@ Officer accounts can't sign up themselves. Only the administrator creates them.
 ### The trained models (backend `ml/` package)
 
 1. **K-means hotspot zones**: `KMeans.java` (k-means++ initialisation and Lloyd iterations, written from scratch).
-   Every crime becomes a point in kilometres (`GeoUtil.toKm`). The trainer tries k = 6, 8, …, 20 and keeps the k
-   with the best **silhouette score** (`Silhouette.java`). Each zone gets a centre, a radius (75th-percentile
+   Every crime becomes a point in kilometres (`GeoUtil.toKm`). The trainer fits k = 4 … 28 and picks k with the
+   **elbow method** on the inertia curve (`Elbow.java`, Kneedle rule); the **silhouette score** (`Silhouette.java`)
+   of every k is reported as a quality check. Each zone gets a centre, a radius (75th-percentile
    distance), crime density, top crime types, busiest hour and day, and arrest rate.
 2. **Time-aware risk forecaster**: `RiskForecaster.java`. For every zone and each of the 168 hours of the week,
    it learns the expected number of crimes, with Bayesian smoothing:

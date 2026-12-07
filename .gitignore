@@ -13,3 +13,5 @@ backend/config/application.properties
 backend/.gradle/
 backend/build/
 backend/.idea/
+backend/local.properties
+backend/logs/

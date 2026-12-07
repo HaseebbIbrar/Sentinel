@@ -91,6 +91,13 @@ class ModelsTest {
     }
 
     @Test
+    void elbowFindsTheKnee() {
+        int[] ks = {2, 3, 4, 5, 6, 7, 8};
+        double[] inertia = {1000, 400, 120, 100, 85, 75, 68}; // sharp bend at k=4
+        assertEquals(4, ks[Elbow.knee(ks, inertia)]);
+    }
+
+    @Test
     void projectionRoundTrips() {
         double[] km = GeoUtil.toKm(41.9, -87.6, 41.88, -87.65);
         double[] back = GeoUtil.toLatLon(km[0], km[1], 41.88, -87.65);

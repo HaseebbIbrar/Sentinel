@@ -119,18 +119,19 @@ public class AnalyticsActivity extends BaseActivity {
         String text = String.format(Locale.US,
                 "Version %d · trained %s by %s (%.1f s)\n"
                         + "Data: %,d crimes over %.0f weeks (%s → %s)\n\n"
-                        + "1) K-means hotspots: k = %d zones, silhouette %.3f\n"
+                        + "1) K-means hotspots: k = %d zones, chosen by the elbow method (silhouette %.3f)\n"
                         + "2) Risk forecaster (zone × hour-of-week): error %.3f vs %.3f for a flat baseline on %,d held-out crimes from the last 4 weeks → %.1f%% better",
                 m.version, Ui.time(m.trainedAt), m.trainedBy, m.trainingMillis / 1000.0,
                 m.trainedRecords, m.weeksOfData, Ui.time(m.dataFrom), Ui.time(m.dataTo),
                 m.k, m.silhouette, m.forecastMae, m.baselineMae, m.testCrimes, m.improvementPct);
         model.setText(text);
-        if (m.kScores != null && !m.kScores.isEmpty()) {
+        Map<String, Double> curve = m.kInertia != null && !m.kInertia.isEmpty() ? m.kInertia : m.kScores;
+        if (curve != null && !curve.isEmpty()) {
             List<String> kl = new ArrayList<>();
             List<Double> kv = new ArrayList<>();
             int idx = 0, hi = -1;
-            for (Map.Entry<String, Double> e : m.kScores.entrySet()) {
-                kl.add("k=" + e.getKey());
+            for (Map.Entry<String, Double> e : curve.entrySet()) {
+                kl.add(e.getKey());
                 kv.add(Math.max(0, e.getValue()));
                 if (e.getKey().equals(String.valueOf(m.k))) hi = idx;
                 idx++;

@@ -94,7 +94,8 @@ public final class Dtos {
     public record ModelSummary(int version, int k, double silhouette, int trainedRecords, double weeksOfData,
                                LocalDateTime dataFrom, LocalDateTime dataTo, LocalDateTime trainedAt,
                                String trainedBy, long trainingMillis, double forecastMae, double baselineMae,
-                               double improvementPct, int testCrimes, Map<String, Double> kScores) {}
+                               double improvementPct, int testCrimes, Map<String, Double> kScores,
+                               Map<String, Double> kInertia) {}
 
     public record StationStat(Long stationId, String name, long openCases, long closedCases, long officers,
                               long pendingReports) {}

@@ -26,4 +26,9 @@ public interface CrimeRecordRepository extends JpaRepository<CrimeRecord, Long> 
                                  LocalDateTime from, LocalDateTime to);
 
     boolean existsByExternalId(String externalId);
+
+    @Query("select r.externalId from CrimeRecord r where r.externalId is not null")
+    List<String> findExternalIds();
+
+    long countBySource(com.sentinel.backend.domain.RecordSource source);
 }
