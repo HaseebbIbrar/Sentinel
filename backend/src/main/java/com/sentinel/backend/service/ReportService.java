@@ -41,7 +41,10 @@ public class ReportService {
         String category = req.category().trim().toUpperCase(Locale.ROOT);
         if (!CrimeCategories.REPORTABLE.contains(category)) throw ApiException.badRequest("Unknown category " + req.category());
         LocalDateTime when = req.occurredAt() != null ? req.occurredAt() : models.cityNow();
-        if (when.isAfter(models.cityNow().plusHours(1))) throw ApiException.badRequest("The time can't be in the future");
+        // The reporter's phone sends its local time, which can be up to 14 h ahead of UTC.
+        if (when.isAfter(LocalDateTime.now(java.time.ZoneOffset.UTC).plusHours(14).plusMinutes(10))) {
+            throw ApiException.badRequest("The time can't be in the future");
+        }
 
         CrimeReport r = new CrimeReport();
         r.reporter = users.findById(me.id()).orElseThrow();
