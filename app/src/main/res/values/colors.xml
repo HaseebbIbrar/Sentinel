@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy_950">#050C17</color>
+    <color name="navy_900">#07111F</color>
+    <color name="navy_800">#0F1B2D</color>
+    <color name="navy_700">#16365C</color>
+    <color name="navy_600">#1E3A5F</color>
+    <color name="cyan_400">#22D3EE</color>
+    <color name="cyan_300">#67E8F9</color>
+    <color name="cyan_900">#04202B</color>
+    <color name="rose_500">#F43F5E</color>
+    <color name="text_primary">#E6F1FA</color>
+    <color name="text_secondary">#8FA6BF</color>
+    <color name="divider">#22344D</color>
+
+    <!-- risk levels -->
+    <color name="risk_low">#22C55E</color>
+    <color name="risk_moderate">#EAB308</color>
+    <color name="risk_elevated">#F97316</color>
+    <color name="risk_high">#EF4444</color>
+    <color name="risk_unknown">#64748B</color>
+
+    <!-- priorities / statuses -->
+    <color name="prio_critical">#DC2626</color>
+    <color name="prio_high">#F97316</color>
+    <color name="prio_medium">#EAB308</color>
+    <color name="prio_low">#22C55E</color>
+</resources>

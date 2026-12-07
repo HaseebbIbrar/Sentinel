@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Development setup: the Sentinel backend runs on your PC over plain HTTP (emulator: 10.0.2.2,
+     phone: your PC's Wi-Fi address, which can't be listed in advance). Map tiles still use HTTPS.
+     For a real deployment, put the backend behind HTTPS and set this to false. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

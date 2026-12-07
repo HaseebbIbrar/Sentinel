@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Sentinel</string>
+    <string name="tagline">Crime Hotspot Intelligence</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="full_name">Full name</string>
+    <string name="phone">Phone (optional)</string>
+    <string name="sign_in">Sign in</string>
+    <string name="sign_out">Sign out</string>
+    <string name="create_account">Create citizen account</string>
+    <string name="no_account">New here? Create a citizen account</string>
+    <string name="have_account">Already have an account? Sign in</string>
+    <string name="demo_accounts">Demo accounts (tap to fill)</string>
+    <string name="server_unreachable">Can\'t reach the Sentinel server. Is the backend running, and is the server address right?</string>
+    <string name="session_expired">Your session expired. Please sign in again.</string>
+    <string name="fill_all_fields">Please fill in every field.</string>
+    <string name="server_address">Server address</string>
+</resources>

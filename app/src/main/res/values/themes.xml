@@ -1,0 +1,45 @@
+<resources>
+    <!-- One dark "operations centre" look for every screen. -->
+    <style name="Theme.Sentinel" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/cyan_400</item>
+        <item name="colorOnPrimary">@color/cyan_900</item>
+        <item name="colorPrimaryContainer">@color/navy_700</item>
+        <item name="colorOnPrimaryContainer">@color/text_primary</item>
+        <item name="colorSecondary">@color/rose_500</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">@color/navy_600</item>
+        <item name="colorOnSecondaryContainer">@color/text_primary</item>
+        <item name="android:colorBackground">@color/navy_900</item>
+        <item name="colorSurface">@color/navy_900</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSurfaceContainerLowest">@color/navy_950</item>
+        <item name="colorSurfaceContainerLow">@color/navy_800</item>
+        <item name="colorSurfaceContainer">@color/navy_800</item>
+        <item name="colorSurfaceContainerHigh">#132540</item>
+        <item name="colorSurfaceContainerHighest">#18304F</item>
+        <item name="colorOutline">@color/divider</item>
+        <item name="colorOutlineVariant">@color/divider</item>
+        <item name="android:statusBarColor">@color/navy_900</item>
+        <item name="android:navigationBarColor">@color/navy_900</item>
+    </style>
+
+    <!-- Android 12+ system splash (and the backport on older versions): logo on navy. -->
+    <style name="Theme.Sentinel.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/navy_900</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Sentinel</item>
+    </style>
+
+    <style name="Sentinel.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/navy_800</item>
+        <item name="cardCornerRadius">18dp</item>
+    </style>
+
+    <style name="Sentinel.SectionTitle" parent="">
+        <item name="android:textAppearance">?attr/textAppearanceTitleSmall</item>
+        <item name="android:textColor">@color/cyan_400</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+</resources>

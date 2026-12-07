@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#16365C"/>
+      <stop offset="1" stop-color="#07111F"/>
+    </radialGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123A63"/>
+      <stop offset="1" stop-color="#0A1F38"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="url(#bg)"/>
+  <!-- shield -->
+  <path d="M54,22 L77,30.5 L77,51 C77,66 67,76.5 54,83 C41,76.5 31,66 31,51 L31,30.5 Z"
+        fill="url(#shield)" stroke="#22D3EE" stroke-width="3" stroke-linejoin="round"/>
+  <!-- radar rings -->
+  <circle cx="54" cy="52" r="15" fill="none" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="54" cy="52" r="8" fill="none" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M39,52 L69,52 M54,37 L54,67" stroke="#22D3EE" stroke-opacity="0.25" stroke-width="1"/>
+  <!-- sweep -->
+  <path d="M54,52 L54,37 A15,15 0 0,1 66.99,44.5 Z" fill="#22D3EE" fill-opacity="0.35"/>
+  <path d="M54,52 L66.99,44.5" stroke="#67E8F9" stroke-width="2" stroke-linecap="round"/>
+  <!-- hotspot blip -->
+  <circle cx="59.5" cy="44" r="5" fill="#F43F5E" fill-opacity="0.3"/>
+  <circle cx="59.5" cy="44" r="2.6" fill="#F43F5E"/>
+  <circle cx="54" cy="52" r="1.8" fill="#67E8F9"/>
+</svg>
