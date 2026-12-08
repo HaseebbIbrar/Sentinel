@@ -1,0 +1,1118 @@
+# Sentinel support chat: training data for the intent model (ml/IntentClassifier).
+# Written by hand for this app. No outside service or AI API is used to make or train it.
+#
+#   == name          starts an intent
+#   > text           fixed answer for everyone   (>ROLE text: answer for one role; STAFF = any police role)
+#   other lines      example questions the model learns from
+# Intents without a fixed answer are answered from live data by ChatService.
+# {name} is replaced with the user's first name.
+
+== greeting
+> Hi {name}! I'm Sentinel's support assistant. Ask me about your reports, the risk where you are, safety tips or how to use the app.
+hi
+hello
+hey
+hey there
+hello sentinel
+hi there
+good morning
+good afternoon
+good evening
+hiya
+yo
+salam
+assalam o alaikum
+aoa
+hello bot
+hi assistant
+is anyone there
+anybody here
+hey can you help
+helo
+hii
+greetings
+hello there sentinel
+hi good to see you
+morning
+hey assistant are you there
+salam sentinel
+hello i have a question
+hi im new here
+heyy
+
+== thanks
+> You're welcome, {name}. Anything else I can help with?
+thanks
+thank you
+thank you so much
+thanks a lot
+thx
+ty
+much appreciated
+great thanks
+ok thanks
+cool thank you
+that helped thanks
+perfect thanks
+nice one
+awesome thank you
+shukriya
+jazakallah
+thanks for the help
+appreciate it
+cheers
+that was helpful
+thanks a ton
+many thanks
+thank you very much
+great that helps
+thanks buddy
+ok great thanks
+got it thanks
+thanks you are helpful
+
+== goodbye
+> Take care, {name}. Stay safe!
+bye
+goodbye
+see you
+see you later
+bye bye
+that is all
+thats all for now
+nothing else
+im done
+ok bye
+catch you later
+allah hafiz
+khuda hafiz
+exit
+close chat
+no thanks thats it
+good night
+talk later
+later
+im leaving
+bye for now
+goodbye sentinel
+see ya
+thats it bye
+have a good day bye
+ok im done thanks bye
+signing off
+good night bye
+
+== capabilities
+>CITIZEN I can check the status of your reports, tell you how risky it is where you are right now and at which hours, explain how to report a crime, and give safety tips. Try: "status of my report" or "is it safe here now".
+>OFFICER I can list your open cases, explain how to update a case or run the crime-series check, show where patrols matter most right now, and answer questions about the app.
+>SUPERVISOR I can tell you how many reports are waiting for your review, summarise your station's cases, show where to patrol now and explain how to verify reports and assign officers.
+>HEAD I can summarise reports and cases across all stations, show the current hotspot model's quality, explain retraining and help with any screen of the app.
+>ADMIN I can explain how to create and deactivate accounts and answer questions about the app and its data.
+what can you do
+what do you do
+how can you help me
+help
+i need help
+what are your features
+what can i ask you
+what questions can you answer
+show me what you can do
+how does this chat work
+what is this chat for
+menu
+options
+commands
+can you help me with something
+what kind of help do you offer
+guide me
+how do i use you
+start
+what should i ask
+what can this assistant do
+how can this chat help
+list what you can do
+what help is available
+what are you able to answer
+what can i do with this chat
+help me please
+what can you tell me
+
+== bot_identity
+> I'm Sentinel's own support assistant: a small text-classification model trained from scratch on example questions written for this app. It runs on Sentinel's server and doesn't use any outside AI service. I can't take reports in chat or see anything you haven't shared with the app.
+are you a robot
+are you human
+are you a real person
+who are you
+what are you
+are you chatgpt
+are you an ai
+is this a bot
+am i talking to a machine
+who made you
+how were you trained
+are you using openai
+which ai model are you
+do you use an api
+what is your name
+are you real
+is this automated
+is this a human agent
+how do you understand me
+are you a chatbot
+are you a person or a program
+what kind of model are you
+which company made you
+do you use chatgpt
+is this chatgpt
+who built this assistant
+how do you work
+are you trained on our data
+what technology are you
+
+== about_app
+> Sentinel is a crime hotspot intelligence app. It groups past crimes into hotspot zones with K-means clustering, forecasts how risky each zone is at each hour of the week, and supports the whole path from a citizen's report to a closed investigation. The crime records are open data from the City of Chicago.
+what is sentinel
+what is this app
+what does this app do
+tell me about this app
+what is the purpose of sentinel
+why does this app exist
+explain the app
+who is this app for
+what is sentinel used for
+about sentinel
+what does sentinel mean
+how does this app help police
+how does this app help citizens
+give me an overview of the app
+what is crime hotspot analysis
+describe sentinel
+what city is this app for
+which city data do you use
+is this app for chicago
+where does the crime data come from
+what is this application
+what is the sentinel app about
+main idea of this app
+what problem does sentinel solve
+is this an official police app
+who uses sentinel
+what can i do in this app
+why chicago data
+
+== how_to_report
+>CITIZEN On the home screen tap "Report a crime". Choose the type, describe what happened (at least 10 characters), set the place on the map or use your location, set the time, and tap Submit. The nearest station reviews it and you can follow it under "My reports". If anyone is in danger right now, call the emergency number first.
+>STAFF Citizens report crimes from their own app (Report a crime). Each report goes to the nearest station's review queue, where a supervisor verifies it (which opens a case) or rejects it with a reason.
+how do i report a crime
+how to report a crime
+i want to report a crime
+report a theft
+i want to file a complaint
+how can i file a report
+where do i report something
+someone stole my phone what do i do
+my car was broken into how do i report
+how to submit a report
+i saw a crime
+i witnessed a robbery
+how do i make a complaint
+report an incident
+can i report a crime here
+file a police report
+i need to report an assault
+how to lodge a complaint
+report kaise karun
+fir kaise darj karein
+where is the report button
+how do i tell police about a crime
+my phone got snatched
+someone stole my wallet
+my bag was stolen
+how to report theft
+how to report a robbery
+report a crime please
+i was robbed how do i report it
+steps to report a crime
+new report
+i want to report an incident
+how can i report an assault
+where can i submit a complaint
+
+== anonymous_report
+> Yes. When you report, switch on "Report anonymously". Officers then don't see your name or phone number; only you can see the report under "My reports". The station can still verify it and open a case.
+can i report anonymously
+can i hide my name
+will the police know who reported
+is my identity safe
+i dont want my name on the report
+report without name
+anonymous complaint
+can officers see my name
+keep my identity secret
+will my name be shared
+can i report secretly
+i am scared to give my name
+do i have to give my name
+hide my phone number from officers
+who can see that i reported
+anonymous tip
+private report
+can the criminal find out i reported
+is reporting confidential
+report without revealing myself
+will they know it was me
+can i stay anonymous
+does anonymous hide my phone
+is my name hidden from officers
+report without giving my identity
+can i report without my name being shown
+anonymous mode
+what does report anonymously do
+
+== report_status
+status of my report
+what happened to my report
+is my report verified
+check my report
+my reports
+any update on my complaint
+has anyone looked at my report
+what is the status of my complaint
+did the police verify my report
+track my report
+where is my report
+my report status
+was my report accepted
+has my report become a case
+any news about my report
+latest report status
+show my reports
+mera report kahan hai
+report ka kya hua
+how long until my report is reviewed
+is my complaint still pending
+any update on my report
+what is happening with my complaint
+is my report still pending
+did anyone check my complaint
+has my report been reviewed
+status update please
+has the station seen my report
+is my report under review
+check status
+my complaint status
+report ka status
+
+== report_rejected
+why was my report rejected
+my report got rejected
+reason for rejection
+why did they reject my complaint
+report declined why
+my complaint was rejected what now
+what does rejected mean
+they rejected my report
+why was it not verified
+rejected report reason
+can i appeal a rejected report
+my report was turned down
+what was the reason my report failed
+complaint rejected
+why reject
+how do i fix a rejected report
+rejection note
+what did the station say about my report
+my report is marked rejected
+why didnt they accept my report
+why did they not accept my report
+what did the station say
+why was my complaint not accepted
+they declined my report
+my report was not approved
+why reject my report
+what is the reason given
+reason my complaint was rejected
+rejected why
+my complaint was refused
+
+== edit_report
+> A report can't be edited or withdrawn after you submit it, so the review stays fair. If you made a mistake, submit a new report with the correct details and say in the description that it replaces the earlier one. The station will reject the wrong one with a note.
+can i edit my report
+how do i change my report
+i made a mistake in my report
+delete my report
+cancel my complaint
+withdraw my report
+update the details of my report
+wrong location in report
+i entered the wrong time
+remove a report
+edit complaint
+change description of report
+undo my report
+fix my report
+can i take back my report
+modify report
+i want to cancel the report i sent
+how to correct a report
+report has wrong category
+change report type
+undo a report
+correct my report
+i sent the wrong report
+i need to change my complaint
+how to delete a complaint
+withdraw complaint
+can i change the location
+i want to edit what i wrote
+
+== risk_here
+is it safe here
+how safe is this area
+what is the risk here
+is this area dangerous
+risk near me
+how risky is my location
+should i be worried here
+is it safe to walk here now
+safety level here
+crime risk right now
+is my area safe at the moment
+how dangerous is it around me
+current risk
+risk level now
+am i in a hotspot
+is this a high crime area
+yahan safe hai
+is it safe to go out now
+how is the crime around here
+check risk at my location
+how risky is it right now
+is it dangerous around here
+what is the danger level here
+is my street safe
+safe to be here right now
+risk at my place
+how safe am i now
+danger here now
+is this neighbourhood safe
+crime level near me
+
+== best_time
+when is it safest here
+what time is safest
+which hours are dangerous here
+when is crime highest here
+best time to go out
+safest time to travel
+what is the riskiest hour
+when should i avoid this area
+at what time does crime peak
+which hours should i avoid
+when is it most dangerous
+is night more dangerous here
+peak crime time
+busiest hour for crime
+safe hours today
+what time is risky today
+when do most crimes happen here
+best time to walk
+risky times near me
+hour by hour risk
+when should i avoid going out
+when is the safest hour
+which time of day is safest
+what hours are risky here
+worst time to be here
+when is it least dangerous
+safest hours near me
+what time should i go out
+avoid which hours
+when does it get dangerous
+
+== hotspots_explained
+> A hotspot zone is a part of the city where many past crimes are packed together. The map colours each zone by how risky it is in the current hour, and tapping a zone shows its main crime types, busiest hour and day, and arrest rate.
+what is a hotspot
+what are hotspot zones
+explain the hotspot map
+what do the colors on the map mean
+why is this zone red
+what does high risk mean
+how many hotspots are there
+show hotspots
+where are the hotspots
+what does elevated mean
+what is a zone
+what does the circle on the map mean
+what does moderate risk mean
+meaning of risk levels
+how big is a hotspot
+hotspot map help
+what does low risk mean
+why is the map orange
+what is density
+what does the percentile mean
+what do the zones mean
+explain the colours
+why is that circle red
+what is high risk zone
+map colours meaning
+what does the hotspot map show
+what is a crime hotspot
+risk level meaning
+
+== how_model_works
+how does the model work
+how are hotspots calculated
+what is k means
+how is risk predicted
+explain the forecasting
+how accurate is the model
+what algorithm do you use
+how was the model trained
+what is the elbow method
+what is silhouette score
+how good is the forecast
+how many clusters
+how does the risk forecast work
+is the prediction reliable
+what data trains the model
+how often is the model retrained
+machine learning behind sentinel
+does it use ai
+how do you predict crime
+model accuracy
+how does sentinel predict crime
+how do you calculate risk
+how is the hotspot model trained
+what is kmeans clustering
+how are zones made
+how accurate are the predictions
+explain the algorithm
+what machine learning do you use
+how reliable is the risk forecast
+is it artificial intelligence
+
+== safety_general
+> General safety tips: stay in well-lit, busy places; keep your phone and wallet out of sight; walk with purpose and stay aware (one earphone out); share your trip with someone you trust; and trust your instincts. Leave if something feels wrong. Check the Safety Radar before going somewhere new.
+give me safety tips
+how can i stay safe
+safety advice
+how to avoid crime
+tips to be safe
+how do i protect myself
+personal safety
+how to stay safe in the city
+what precautions should i take
+safety suggestions
+how to avoid being robbed
+how to not get mugged
+keep myself safe
+general safety
+safety guidelines
+precautions in public
+how to be careful outside
+any safety advice for me
+protect from theft
+how to stay safe on the street
+how to stay safe
+what should i do to be safe
+safety tips please
+how to protect myself from robbery
+how can i avoid being a victim
+how to keep my phone safe
+advice to avoid theft
+tips against pickpockets
+stay safe outside
+how to be safe when travelling
+
+== safety_night
+> At night: stick to main roads with lighting and people around, avoid shortcuts through parks, alleys and empty lots, keep your phone charged, use registered rides and check the plate before getting in, tell someone your route and when you expect to arrive, and keep keys ready as you reach your door.
+is it safe to walk at night
+night safety tips
+walking alone at night
+how to be safe late at night
+safe to go out after dark
+tips for walking home at night
+going out tonight safety
+traveling alone at night
+night time precautions
+is it dangerous after midnight
+coming home late safety
+safe ways to travel at night
+taking a cab at night
+how to be safe in the dark
+walking from the station at night
+late night safety advice
+is it ok to jog at night
+women safety at night
+alone at night what should i do
+night shift going home safety
+night walking tips
+is walking at night dangerous
+safety tips for tonight
+how to stay safe at night
+going home late at night
+walking alone in the dark
+night travel tips
+what to do at night to be safe
+safe at night
+after dark safety
+
+== vehicle_safety
+> To protect your vehicle: always lock it and close the windows, never leave the engine running unattended, keep bags, phones and chargers out of sight, park in lit, busy spots, use a steering lock or tracker, and note your plate and VIN. If it's stolen, report it right away with the plate number.
+how to prevent car theft
+my car got stolen
+vehicle safety tips
+how to protect my car
+car break in prevention
+motorcycle theft
+how to keep my bike safe
+bike stolen what to do
+parking safety
+is it safe to park here
+stop car thieves
+protect vehicle from theft
+car security tips
+someone broke my car window
+where to park safely
+my motorcycle was stolen
+anti theft tips for car
+vehicle theft prevention
+leave things in the car
+car jacking tips
+how to stop vehicle theft
+car safety
+my bike got stolen
+keep my car safe
+where should i park my car
+protect my motorbike
+car window smashed
+vehicle security
+
+== scam_safety
+> Scams and fraud: no real bank, police or government office will ask for your PIN, password or a one-time code. Don't pay upfront to strangers online, check sellers before paying, and hang up and call back on an official number if a caller pressures you. If you lost money, report it as "Deceptive practice" with the details.
+how to avoid scams
+someone scammed me
+online fraud
+fake phone call asking for money
+phishing message
+i got cheated online
+fraud prevention
+is this a scam
+someone asked for my otp
+fake police call
+bank fraud what to do
+how to report a scam
+credit card fraud
+someone used my card
+fake seller online
+identity theft
+scam call
+fraud tips
+i lost money to a fraud
+whatsapp scam
+online scam
+someone tricked me into paying
+scam message on whatsapp
+fake bank call
+someone wants my otp code
+got a suspicious link
+fraud call
+i was cheated
+card scam
+how do i know if its a scam
+
+== home_safety
+> Home safety: lock doors and windows even when you're home, light the entrances, don't leave spare keys outside, keep valuables out of view from windows, and get to know your neighbours. When travelling, use timers on lights and don't post that you're away. After a break-in, don't touch anything and report it.
+how to protect my home
+burglary prevention
+my house was broken into
+home security tips
+how to stop burglars
+someone broke into my house
+keep my home safe
+house safety
+going on vacation home safety
+door lock tips
+how to secure my apartment
+break in at home
+burglar alarm
+protect my shop from theft
+store burglary
+how to prevent home break in
+home invasion
+my flat was robbed
+secure windows
+neighbourhood watch
+how to keep burglars away
+protect my house
+home break in tips
+my home was burgled
+secure my home
+how to make my house safe
+shop break in
+burglary tips
+
+== emergency
+> If you or someone else is in danger right now, call your emergency number immediately (911 in the US; 15 for police or 1122 for rescue in Pakistan). Sentinel is for reporting and information, not for emergencies. Once you're safe, you can report the crime in the app.
+emergency
+help me now
+i am in danger
+someone is attacking me
+call the police
+there is a robbery happening now
+i need help urgently
+someone is following me
+im being robbed
+there is a fight right now
+someone has a gun
+urgent police
+sos
+help help
+someone is breaking into my house right now
+i am scared someone is outside
+there is a shooting
+please send police
+someone hurt me
+im not safe
+someone is hurting me
+i need police now
+there is an emergency
+help im in danger
+someone is attacking
+robbery in progress
+call 911
+call 15
+please help me now
+im being attacked
+
+== forgot_password
+> Passwords are stored encrypted, so nobody can read them back. If you've forgotten yours, contact the administrator (admin) to have the account reset. Staff accounts are managed only by the administrator.
+>ADMIN Passwords are stored encrypted and can't be read back. To help someone locked out, create a new account for them in Users (or deactivate the old one), then give them the new password in person.
+i forgot my password
+reset password
+change my password
+cant log in
+login problem
+i cant sign in
+password not working
+forgot email
+my account is locked
+how to recover my account
+lost password
+update password
+my login is not working
+sign in failed
+invalid password
+how to change password
+cannot access my account
+i was logged out
+account blocked
+password reset link
+cant remember my password
+password forgotten
+how to reset my password
+i cant login
+login not working
+my password is wrong
+i forgot my login
+locked out of my account
+
+== staff_account
+> Officer, supervisor and department head accounts can't be created by signing up. Only the administrator creates them (Admin → Users → Create account), with the right role and station. Citizens sign up themselves from the sign-in screen.
+how do officers get accounts
+how to create an officer account
+i am a police officer how do i join
+how do i become a supervisor
+create a new user
+add an officer
+can i sign up as an officer
+how to register staff
+new detective account
+who creates accounts
+how to add a supervisor
+how do i get access as police
+make a new account for staff
+register a department head
+add new user to station
+how to sign up
+create account
+register
+how to get an account
+new user signup
+how to make an account
+how do i sign up
+new account
+how can i register
+can officers register themselves
+how to get an officer login
+create a supervisor account
+add staff member
+
+== my_cases
+my cases
+show my cases
+what cases do i have
+open cases
+how many cases are open
+my assigned cases
+which cases am i working on
+cases assigned to me
+pending cases
+active cases
+case list
+how many cases does my station have
+what is my workload
+show open investigations
+my investigations
+current cases
+any new cases for me
+which case is most urgent
+high priority cases
+case summary
+show my investigations
+how many cases do i have
+list my cases
+open cases for me
+cases at my station
+what am i investigating
+my case list
+urgent cases
+how many open cases
+
+== update_case
+> Open the case (Cases → tap it). Use "Update status" to move it to In progress or to close it as Solved or Unsolved, with a note. Use "Add note" for evidence, statements and next steps. Every change is saved in the case history with your name and time. Only a supervisor can reopen or reassign a case.
+how do i update a case
+how to close a case
+add a note to a case
+change case status
+mark case as solved
+how to mark in progress
+where do i write case notes
+close case unsolved
+update investigation
+record evidence
+how to add statement to case
+case history
+how to reopen a case
+change status of investigation
+solve case
+write an update on the case
+how to finish a case
+how to log progress
+mark case closed
+add case remarks
+how do i add notes
+mark the case solved
+update status of case
+close the case
+write notes on a case
+update my case
+how to change a case to in progress
+add evidence to case
+
+== crime_series
+> The crime-series check (on any case) looks for past crimes of the same type within 1 km and 45 days. Each match gets a similarity score from how close it is in distance, days and hour of day. Three or more strong matches flag a possible series, which may be the same offender, so review them together.
+what is the crime series check
+how does series detection work
+find similar crimes
+are these crimes connected
+same offender
+pattern of crimes
+similar incidents nearby
+serial crimes
+linked cases
+what does possible series mean
+how is similarity calculated
+crime pattern detection
+is this part of a series
+repeat offender
+related crimes
+same type crimes nearby
+how to find connected cases
+series check
+similar cases
+what is a crime series
+find related cases
+is there a pattern
+crimes by the same person
+similar crimes check
+linked crimes
+same criminal
+connected incidents
+series of thefts
+
+== patrol_plan
+where should we patrol
+patrol plan
+best patrol route
+which areas need patrol now
+where to send officers
+patrol suggestion
+plan a patrol
+where is crime expected next
+patrol route for tonight
+which zones to cover
+most risky zones now
+where to deploy
+next hours hotspots
+plan the shift
+patrol priorities
+where is crime likely next
+how does the patrol planner work
+optimise patrol
+route for patrol car
+patrol for my station
+where should patrol go now
+patrol route
+where should officers be
+route for patrol
+deploy officers where
+which areas to patrol
+where will crime happen next
+
+== review_queue
+pending reports
+reports waiting for review
+how many reports to review
+review queue
+any new reports
+unverified reports
+reports to verify
+what needs my review
+citizen reports pending
+new complaints
+how many complaints are waiting
+do i have reports to check
+verify reports
+queue
+show pending complaints
+reports waiting for approval
+any reports in my station
+backlog of reports
+oldest pending report
+what is in the review queue
+how many reports are pending
+reports waiting
+pending complaints
+any reports to verify
+reports in queue
+unreviewed reports
+how many to review
+new reports to check
+what is waiting for me
+
+== assign_officer
+> To assign a case: open it (Cases), tap "Assign officer" and pick an active officer of the station. The case becomes Assigned, and the officer sees it in their Cases list. Supervisors can only assign officers of their own station; the department head can assign anyone.
+how do i assign an officer
+assign case to officer
+give a case to a detective
+reassign a case
+change assigned officer
+who can assign cases
+how to delegate a case
+assign investigation
+pick officer for case
+how to hand over a case
+transfer case to another officer
+allocate case
+assign task to officer
+how to assign
+officer assignment
+add officer to case
+choose an investigator
+set case officer
+assign detective
+move case to another officer
+give case to officer
+who should take this case
+assign someone
+how to assign a detective
+reassign to another officer
+pick an officer
+assign case
+change officer on case
+
+== retrain_model
+>HEAD Go to Analytics and tap "Retrain models". The trainer re-fits K-means for every candidate k, picks k with the elbow method, rebuilds the zones, re-learns the hour-of-week forecaster and tests it on the last 4 weeks. Verified citizen reports are included. It also refreshes itself weekly with new open-data records.
+> Only the department head can retrain the hotspot models (Analytics → Retrain models). The server also refreshes the data and retrains automatically once a week.
+retrain the model
+how to retrain
+update the model
+refresh the hotspots
+train again
+rebuild the clusters
+new model version
+how often is it retrained
+retrain with new data
+when was the model last trained
+can i train the model
+update hotspots with new reports
+run training
+refresh data
+retrain hotspots
+model is old
+recalculate zones
+start retraining
+train model now
+does it learn from new reports
+retrain now
+train the hotspot model
+update the hotspot model
+learn from new data
+retrain models
+new training
+re train
+how to update zones
+
+== stats_overview
+statistics
+give me the stats
+how many crimes
+how many records do you have
+overview
+dashboard summary
+crime statistics
+total cases
+how many reports in total
+numbers please
+what are the totals
+how many arrests
+show analytics
+crime count
+summary of the system
+how many officers are there
+key figures
+overall stats
+how much data is there
+total crime records
+give me the numbers
+how many crimes in total
+total reports
+how many cases are closed
+statistics overview
+show me statistics
+how many arrests were made
+crime figures
+whats the total
+
+== privacy
+> Your reports are seen only by the station that reviews them (and the department head). With "Report anonymously" on, officers don't see your name or phone. Passwords are stored encrypted. Risk levels describe places and hours, never people. The crime records come from the City of Chicago's open data.
+what happens to my data
+is my data safe
+privacy policy
+who can see my information
+do you share my data
+data protection
+is my location tracked
+do you store my location
+who sees my reports
+can police see my phone number
+how is my data used
+privacy
+do you sell my data
+is my information private
+data security
+where is my data stored
+does the app track me
+personal information
+what do you know about me
+can other citizens see my report
+who can see my phone
+does the officer see my name
+is my report private
+who sees my personal data
+privacy of my reports
+is my phone number shared
+what data do you keep
+
+== nearest_station
+nearest police station
+which station is closest
+where is the police station
+station near me
+closest station
+which station handles my area
+police station address
+how do i contact the station
+station location
+find a police station
+which station will review my report
+where is central station
+list of stations
+stations in the app
+nearest thana
+police station kahan hai
+contact police station
+my local station
+which police station is near
+show stations
+closest police station
+police station near me
+where is the nearest station
+which station is near
+nearest station to me
+what stations are there
+station list
+which station
+
+== whoami
+who am i
+what is my role
+which account am i using
+my profile
+my account
+am i logged in
+what station am i in
+my details
+which user is this
+what is my badge number
+show my profile
+what role do i have
+am i an officer
+my station
+account info
+logged in as
+my user details
+which station do i belong to
+my email
+profile info
+what is my email
+who am i logged in as
+whats my role
+my name
+which station am i
+tell me about my account
+my account details
+
+== out_of_scope
+> Sorry, that's outside what I can help with. I can answer questions about Sentinel: your reports, cases, the risk where you are, hotspots, and safety tips.
+what is the weather today
+tell me a joke
+who won the cricket match
+what is the capital of france
+play some music
+how do i cook biryani
+what is 2 plus 2
+write me a poem
+whats the news today
+recommend a movie
+how old are you
+what is the price of bitcoin
+translate this to urdu
+do you like football
+book a flight
+whats your favourite colour
+sing a song
+who is the president
+help with my homework
+order pizza
+whats the stock market doing
+what is the time in london
+who is the best cricketer
+how to lose weight
+what is love
+whats for dinner
+recommend a song
+football scores

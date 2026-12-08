@@ -105,6 +105,14 @@ public final class Dtos {
                            long[] byHour, long[] byDayOfWeek, List<NameCount> byMonth,
                            List<StationStat> stations, ModelSummary model) {}
 
+    // ----------------------------------------------------------------- chat
+    public record ChatRequest(@NotBlank @Size(max = 500) String message, Double latitude, Double longitude) {}
+
+    public record ChatReply(String reply, String intent, double confidence, List<String> suggestions) {}
+
+    public record ChatInfo(int intents, int examples, int features, double heldOutAccuracy, double macroF1,
+                           int testQuestions, LocalDateTime trainedAt, long trainingMillis) {}
+
     // ---------------------------------------------------------------- admin
     public record CreateUserRequest(@NotBlank @Size(max = 80) String fullName,
                                     @NotBlank @Email String email,

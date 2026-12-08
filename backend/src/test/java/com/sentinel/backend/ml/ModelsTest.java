@@ -98,6 +98,23 @@ class ModelsTest {
     }
 
     @Test
+    void supportChatModelUnderstandsUnseenQuestions() throws Exception {
+        java.util.List<String> lines;
+        try (var in = getClass().getResourceAsStream("/chat/intents.txt")) {
+            lines = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).lines().toList();
+        }
+        var examples = IntentClassifier.examples(IntentClassifier.parse(lines));
+        IntentClassifier.Evaluation ev = IntentClassifier.evaluate(examples, 0.2, 40, 1.0, 1e-5, 7);
+        assertTrue(ev.accuracy() > 0.7, "held-out accuracy " + ev.accuracy());
+
+        IntentClassifier m = IntentClassifier.train(examples, 40, 1.0, 1e-5, 7);
+        assertEquals("report_status", m.predict("wat happend to my complaint").intent());
+        assertEquals("risk_here", m.predict("is it dangerus here rite now").intent());
+        assertEquals("forgot_password", m.predict("i forgot my pasword").intent());
+        assertEquals("review_queue", m.predict("how many reports need verifying").intent());
+    }
+
+    @Test
     void projectionRoundTrips() {
         double[] km = GeoUtil.toKm(41.9, -87.6, 41.88, -87.65);
         double[] back = GeoUtil.toLatLon(km[0], km[1], 41.88, -87.65);

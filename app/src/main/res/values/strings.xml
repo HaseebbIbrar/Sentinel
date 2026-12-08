@@ -10,9 +10,13 @@
     <string name="create_account">Create citizen account</string>
     <string name="no_account">New here? Create a citizen account</string>
     <string name="have_account">Already have an account? Sign in</string>
-    <string name="demo_accounts">Demo accounts (tap to fill)</string>
+    <string name="demo_accounts">Quick sign-in (tap to fill)</string>
     <string name="server_unreachable">Can\'t reach the Sentinel server. If it is hosted online it may be waking up (up to a minute): try again shortly. Otherwise check that the backend is running and the server address is right.</string>
     <string name="session_expired">Your session expired. Please sign in again.</string>
     <string name="fill_all_fields">Please fill in every field.</string>
     <string name="server_address">Server address</string>
+    <string name="chat_title">Support chat</string>
+    <string name="chat_hint">Ask about reports, risk, safety…</string>
+    <string name="chat_send">Send</string>
+    <string name="chat_model_loading">Sentinel\'s own assistant, trained from scratch on this server</string>
 </resources>

@@ -18,7 +18,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 /**
- * First start: creates the stations and demo accounts, imports the crime records,
+ * First start: creates the stations and starter accounts, imports the crime records,
  * and trains the first model. Later starts just load the active model.
  */
 @Component
@@ -31,13 +31,17 @@ public class DataBootstrap implements ApplicationRunner {
     private final PasswordEncoder encoder;
     private final OpenDataImporter importer;
     private final ModelService models;
+    private final SampleDataService sampleData;
     private final boolean importEnabled;
+    private final boolean seedSampleActivity;
     private final boolean seedDemoUsers;
     private final int refreshDays;
 
     public DataBootstrap(StationRepository stations, UserRepository users, CrimeRecordRepository records,
                          PasswordEncoder encoder, OpenDataImporter importer, ModelService models,
+                         SampleDataService sampleData,
                          @Value("${sentinel.import.enabled:true}") boolean importEnabled,
+                         @Value("${sentinel.seed-sample-activity:true}") boolean seedSampleActivity,
                          @Value("${sentinel.seed-demo-users:true}") boolean seedDemoUsers,
                          @Value("${sentinel.import.refresh-days:7}") int refreshDays) {
         this.stations = stations;
@@ -46,7 +50,9 @@ public class DataBootstrap implements ApplicationRunner {
         this.encoder = encoder;
         this.importer = importer;
         this.models = models;
+        this.sampleData = sampleData;
         this.importEnabled = importEnabled;
+        this.seedSampleActivity = seedSampleActivity;
         this.seedDemoUsers = seedDemoUsers;
         this.refreshDays = refreshDays;
     }
@@ -76,6 +82,9 @@ public class DataBootstrap implements ApplicationRunner {
                 log.warn("Only {} crime records: the model will be trained once there is enough data.", n);
             }
         }
+        // Sample reports and cases (added once) so every screen has something to show.
+        sampleData.renameLegacyCitizen();
+        if (seedSampleActivity && models.snapshot().isPresent()) sampleData.seed();
         log.info("Sentinel backend ready.");
     }
 
@@ -109,8 +118,8 @@ public class DataBootstrap implements ApplicationRunner {
                         "IO-" + s.code + "-" + (j + 1));
             }
         }
-        user("Demo Citizen", "citizen@sentinel.test", "Citizen@123", Role.CITIZEN, null, null);
-        log.info("Created demo accounts (see README for the sign-in list)");
+        user(SampleDataService.MAIN_CITIZEN_NAME, "citizen@sentinel.test", "Citizen@123", Role.CITIZEN, null, null);
+        log.info("Created the starter accounts (see README for the sign-in list)");
     }
 
     private void user(String name, String email, String password, Role role, Station station, String badge) {

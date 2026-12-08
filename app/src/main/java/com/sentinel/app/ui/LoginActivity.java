@@ -19,7 +19,7 @@ import com.sentinel.app.data.ApiCallback;
 import com.sentinel.app.data.Models;
 
 public class LoginActivity extends BaseActivity {
-    /** Demo accounts created by the backend on first start (role label, email, password). */
+    /** Starter accounts created by the backend on first start (role label, email, password), for quick sign-in. */
     private static final String[][] DEMO = {
             {"Citizen", "citizen@sentinel.test", "Citizen@123"},
             {"Officer", "officer1@sentinel.test", "Officer@123"},

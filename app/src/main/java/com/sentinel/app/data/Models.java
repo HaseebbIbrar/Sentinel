@@ -182,4 +182,26 @@ public final class Models {
         public boolean active;
         public Active(boolean active) { this.active = active; }
     }
+
+    // ---------------------------------------------------------------- support chat
+    public static class ChatRequest {
+        public String message;
+        public Double latitude, longitude;
+        public ChatRequest(String message, Double latitude, Double longitude) {
+            this.message = message;
+            this.latitude = latitude;
+            this.longitude = longitude;
+        }
+    }
+
+    public static class ChatReply {
+        public String reply, intent;
+        public double confidence;
+        public List<String> suggestions;
+    }
+
+    public static class ChatInfo {
+        public int intents, examples, features, testQuestions;
+        public double heldOutAccuracy, macroF1;
+    }
 }

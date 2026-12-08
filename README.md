@@ -33,6 +33,12 @@ Officer accounts can't sign up themselves. Only the administrator creates them.
    and compared with a flat baseline; the error and the improvement are shown in the app.
 3. **Patrol planner**: `PatrolPlanner.java`. Picks the zones with the most forecast crime for a shift and orders
    them into the shortest loop from the station (nearest-neighbour, then 2-opt).
+4. **Support chat model**: `IntentClassifier.java`. A text classifier written from scratch: each message becomes
+   a TF-IDF vector of word unigrams, word bigrams and character trigrams (so typos still match), and a softmax
+   (multinomial logistic) regression trained with SGD and L2 regularisation picks one of 35 topics. It learns from
+   about 1,000 example questions written for this app (`resources/chat/intents.txt`), is scored on 20 % of them held
+   out from training, and retrains in under a second when the server starts. `ChatService` then answers from the
+   app's live data: the user's own reports and cases, the station's review queue, and the hotspot forecast.
 
 Verified citizen reports are added to the training data, so **retraining** (Department Head → Analytics) learns
 from new incidents too.
@@ -44,6 +50,8 @@ from new incidents too.
 * **Crime-series detection**: on any case, finds past crimes of the same type within 1 km and 45 days, scores them
   by closeness in space, time and hour, and flags a possible series.
 * **Forecast-driven patrol routes** drawn on the map with arrival times and the share of forecast crime covered.
+* **Support chat** for every role: "status of my report", "is it safe here now", "pending reports", "my cases",
+  "where should we patrol now", safety tips and how-to help. When it isn't sure, it offers the closest topics.
 
 ## Project layout
 
@@ -94,17 +102,25 @@ PostgreSQL database. Settings come from environment variables set in the host's 
 The port comes from `$PORT`. On a free plan the server sleeps after a while without requests, so the first request
 after a break takes about a minute. The model is stored in the database, so waking up does not retrain it.
 
-### Demo accounts (created on first start)
+### Starter accounts (created on first start)
 
 | Role | Email | Password |
 |---|---|---|
-| Citizen | citizen@sentinel.test | Citizen@123 |
+| Citizen (Ahmed Raza) | citizen@sentinel.test | Citizen@123 |
+| More citizens | fatima@, hassan@, mehwish@, danish@, rabia@sentinel.test | Citizen@123 |
 | Investigating Officer | officer1@sentinel.test … officer8@ | Officer@123 |
 | Station Supervisor | supervisor1@sentinel.test … supervisor4@ | Super@123 |
 | Department Head | head@sentinel.test | Head@123 |
 | Administrator | admin@sentinel.test | Admin@123 |
 
-The sign-in screen has one-tap buttons for these.
+The sign-in screen has quick sign-in buttons for these.
+
+### Sample activity
+
+On first start the backend also adds 40 citizen reports from six citizens over the last 30 days (9 waiting
+for review, 6 rejected with a reason, 25 verified) and the 25 cases opened from them at every stage: unassigned,
+assigned, in progress, solved and unsolved, with officers' notes. The people and their stories are fictional; the
+places are real street corners in the data area. Turn it off with `sentinel.seed-sample-activity=false`.
 
 ### Tests
 

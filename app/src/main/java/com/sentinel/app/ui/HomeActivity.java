@@ -76,6 +76,7 @@ public class HomeActivity extends BaseActivity {
         List<Tile> t = new ArrayList<>();
         Tile radar = new Tile(R.drawable.ic_radar, "Safety radar", "Live risk where you are", SafetyRadarActivity.class, null);
         Tile map = new Tile(R.drawable.ic_map, "Hotspot map", "Zones found by K-means", HotspotMapActivity.class, null);
+        Tile chat = new Tile(R.drawable.ic_chat, "Support chat", "Ask Sentinel's assistant", ChatActivity.class, null);
         switch (role) {
             case "CITIZEN":
                 t.add(new Tile(R.drawable.ic_report, "Report a crime", "Send it to the nearest station", ReportCrimeActivity.class, null));
@@ -113,6 +114,7 @@ public class HomeActivity extends BaseActivity {
             default:
                 t.add(map);
         }
+        t.add(chat);
         return t;
     }
 

@@ -103,4 +103,11 @@ public interface ApiService {
 
     @POST("api/admin/users/{id}/active")
     Call<User> setActive(@Path("id") long id, @Body Active body);
+
+    // ---------------------------------------------------------------- support chat
+    @POST("api/chat")
+    Call<ChatReply> chat(@Body ChatRequest body);
+
+    @GET("api/chat/info")
+    Call<ChatInfo> chatInfo();
 }
