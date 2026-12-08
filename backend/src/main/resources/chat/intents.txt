@@ -688,8 +688,8 @@ please help me now
 im being attacked
 
 == forgot_password
-> Passwords are stored encrypted, so nobody can read them back. If you've forgotten yours, contact the administrator (admin) to have the account reset. Staff accounts are managed only by the administrator.
->ADMIN Passwords are stored encrypted and can't be read back. To help someone locked out, create a new account for them in Users (or deactivate the old one), then give them the new password in person.
+> Passwords are stored encrypted, so nobody can read them back. If you've forgotten yours, ask the administrator to reset it: they set a temporary password and you choose your own the next time you sign in.
+>ADMIN Passwords are stored encrypted and can't be read back. To help someone locked out: Users → tap the person → Reset password. Give them the temporary password in person; they must choose a new one at their next sign-in.
 i forgot my password
 reset password
 change my password
@@ -1116,3 +1116,141 @@ what is love
 whats for dinner
 recommend a song
 football scores
+
+== change_password
+> Open the menu (⋮) on the home screen and choose "Change password". Enter your current password and the new one twice (at least 8 characters). If an administrator reset your password, the app asks you to choose a new one right after you sign in.
+how do i change my password
+change password
+i want a new password
+update my password
+set a new password
+where can i change my password
+how to change pin
+my password is weak
+can i change my password
+change login password
+new password please
+password change option
+how to update login details
+reset my own password
+password settings
+make my password stronger
+modify password
+how often should i change my password
+password badalna hai
+i want to change my pass
+
+== sos_help
+> The SOS button (red, at the top of the home screen) sends your live location to the nearest station's officers and the department head in one tap, and shows the emergency numbers to call. Use it only in a real emergency, and call the emergency number too.
+how does sos work
+what is the sos button
+how do i send an sos
+sos feature
+alert police with my location
+panic button
+emergency button
+how to share my location with police
+send my location to the police
+where is the sos
+what happens when i press sos
+does sos call the police
+can i alert the station quickly
+quick alert
+share live location
+i want to send an alert
+danger alert button
+how to use sos
+emergency alert in the app
+red button on top
+
+== photos_help
+> When you report a crime, tap "Add photos" to attach up to 6 pictures as evidence; they are shrunk before sending to save data. Officers and supervisors can add photos to a case from the case screen ("Add photo"). Only people who can see the report or case can see its photos.
+how do i add a photo
+can i attach pictures
+upload evidence
+attach photo to report
+add images to my complaint
+how to send a picture of the damage
+can i add a video
+photo evidence
+add pictures to case
+how to upload photos
+where are the photos
+who can see my photos
+attach evidence
+can i send a screenshot
+picture of the thief
+camera upload
+how many photos can i add
+photo not uploading
+add image
+proof photo
+
+== notifications_help
+> The bell at the top of the home screen shows your notifications and how many are unread: your report was verified or rejected, a case was assigned or updated, reports waiting for review, or an SOS nearby. Tap one to open it, or "Mark all as read".
+notifications
+where are my notifications
+what does the bell mean
+how do i get updates
+will i be notified when my report is verified
+unread messages
+alerts in the app
+how do i know if my case changes
+the bell number
+why is there a red number
+mark notifications as read
+turn off notifications
+notification settings
+did i get any alerts
+any new notifications
+show my alerts
+updates on my report
+how will i know about new cases
+inbox
+new messages
+
+== pdf_export
+> Open a case and tap "Export PDF" (in the case screen's menu). The report includes the case details, a location map with the nearby hotspot zones, every note, the similar crimes found, and the photos. You can then share or save it.
+how do i export a case
+make a pdf of the case
+download case report
+print the case
+share the case file
+case report pdf
+export to pdf
+save case as document
+send the case to my boss
+generate case report
+case summary pdf
+how to print investigation
+export investigation
+get a copy of the case
+case document
+pdf report
+download investigation file
+case file export
+how to share case details
+create a report document
+
+== language
+> Sentinel works in English and Urdu. Open the menu (⋮) on the home screen, or tap the language button on the sign-in screen, and choose English or اردو. The app switches straight away.
+change language
+urdu
+switch to urdu
+english please
+app in urdu
+how do i change the language
+language settings
+can i use the app in urdu
+urdu mein
+translate the app
+set language to english
+is there urdu version
+change to english
+i dont understand english
+urdu language
+multiple languages
+which languages are supported
+make it urdu
+switch language
+urdu zaban

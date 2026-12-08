@@ -21,8 +21,11 @@ public class AdminService {
     private final UserRepository users;
     private final StationRepository stations;
     private final PasswordEncoder encoder;
+    private final NotificationService notify;
 
-    public AdminService(UserRepository users, StationRepository stations, PasswordEncoder encoder) {
+    public AdminService(UserRepository users, StationRepository stations, PasswordEncoder encoder,
+                        NotificationService notify) {
+        this.notify = notify;
         this.users = users;
         this.stations = stations;
         this.encoder = encoder;
@@ -64,6 +67,17 @@ public class AdminService {
         if (me.id().equals(id) && !active) throw ApiException.badRequest("You can't deactivate your own account");
         AppUser u = users.findById(id).orElseThrow(() -> ApiException.notFound("User"));
         u.active = active;
+        return Mapper.user(u);
+    }
+
+    /** Sets a temporary password; the user has to choose their own at the next sign-in. */
+    @Transactional
+    public UserDto resetPassword(AuthUser me, Long id, String newPassword) {
+        AppUser u = users.findById(id).orElseThrow(() -> ApiException.notFound("User"));
+        if (me.id().equals(id)) throw ApiException.badRequest("Use Change password for your own account");
+        u.passwordHash = encoder.encode(newPassword);
+        u.mustChangePassword = true;
+        notify.send(u, "ACCOUNT", "Password reset", "The administrator reset your password. Please choose a new one.", null, null);
         return Mapper.user(u);
     }
 

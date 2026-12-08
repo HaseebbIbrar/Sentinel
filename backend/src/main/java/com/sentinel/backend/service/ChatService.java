@@ -40,7 +40,10 @@ public class ChatService {
             Map.entry("review_queue", "Pending reports"), Map.entry("assign_officer", "How do I assign an officer?"),
             Map.entry("retrain_model", "How do I retrain the model?"), Map.entry("stats_overview", "Give me the stats"),
             Map.entry("privacy", "Who can see my data?"), Map.entry("nearest_station", "Nearest station"),
-            Map.entry("whoami", "Who am I signed in as?"));
+            Map.entry("whoami", "Who am I signed in as?"), Map.entry("change_password", "Change my password"),
+            Map.entry("sos_help", "How does SOS work?"), Map.entry("photos_help", "How do I add photos?"),
+            Map.entry("notifications_help", "What are notifications?"), Map.entry("pdf_export", "Export a case as PDF"),
+            Map.entry("language", "Switch to Urdu"));
 
     private final ChatModelService chatModel;
     private final ModelService models;

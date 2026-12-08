@@ -31,5 +31,9 @@ public class AppUser {
     public Station station;        // officers, supervisors; null for citizens, head, admin
 
     public boolean active = true;
+
+    /** Set when the administrator resets the password: the user must choose a new one at next sign-in. */
+    @Column(nullable = false, columnDefinition = "boolean default false")
+    public boolean mustChangePassword;
     public LocalDateTime createdAt = LocalDateTime.now();
 }

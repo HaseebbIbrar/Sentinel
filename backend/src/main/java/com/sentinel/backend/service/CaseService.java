@@ -28,9 +28,11 @@ public class CaseService {
     private final UserRepository users;
     private final CrimeRecordRepository records;
     private final ModelService models;
+    private final NotificationService notify;
 
     public CaseService(CaseRepository cases, CaseNoteRepository notes, UserRepository users,
-                       CrimeRecordRepository records, ModelService models) {
+                       CrimeRecordRepository records, ModelService models, NotificationService notify) {
+        this.notify = notify;
         this.cases = cases;
         this.notes = notes;
         this.users = users;
@@ -110,6 +112,7 @@ public class CaseService {
         c.updatedAt = LocalDateTime.now();
         addSystemNote(c, users.findById(me.id()).orElseThrow(), "Assigned to " + officer.fullName
                 + (officer.badgeNumber != null ? " (" + officer.badgeNumber + ")" : "") + ".");
+        notify.caseAssigned(c, officer);
         return Mapper.caseDto(c);
     }
 
@@ -132,6 +135,7 @@ public class CaseService {
         c.closedAt = next.isClosed() ? LocalDateTime.now() : null;
         String text = "Status " + prev + " → " + next + (note != null && !note.isBlank() ? ": " + note.trim() : ".");
         addSystemNote(c, users.findById(me.id()).orElseThrow(), text);
+        notify.caseStatusChanged(c, me, prev);
         return Mapper.caseDto(c);
     }
 
@@ -147,6 +151,7 @@ public class CaseService {
         InvestigationCase c = find(id);
         Access.requireView(me, c);
         c.updatedAt = LocalDateTime.now();
+        notify.noteAdded(c, me);
         return Mapper.note(addSystemNote(c, users.findById(me.id()).orElseThrow(), text.trim()));
     }
 

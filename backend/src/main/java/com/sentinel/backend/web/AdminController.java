@@ -29,6 +29,12 @@ public class AdminController {
         return admin.setActive(me, id, req.active());
     }
 
+    @PostMapping("/users/{id}/password")
+    public UserDto resetPassword(@AuthenticationPrincipal AuthUser me, @PathVariable Long id,
+                                 @Valid @RequestBody ResetPasswordRequest req) {
+        return admin.resetPassword(me, id, req.newPassword());
+    }
+
     @PostMapping("/stations")
     public StationDto createStation(@Valid @RequestBody CreateStationRequest req) { return admin.createStation(req); }
 }

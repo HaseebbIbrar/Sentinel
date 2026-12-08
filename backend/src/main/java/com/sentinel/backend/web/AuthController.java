@@ -25,6 +25,11 @@ public class AuthController {
     @PostMapping("/auth/login")
     public AuthResponse login(@Valid @RequestBody LoginRequest req) { return auth.login(req); }
 
+    @PostMapping("/auth/password")
+    public UserDto changePassword(@AuthenticationPrincipal AuthUser me, @Valid @RequestBody ChangePasswordRequest req) {
+        return auth.changePassword(me, req);
+    }
+
     @GetMapping("/auth/me")
     public UserDto me(@AuthenticationPrincipal AuthUser me) { return auth.me(me); }
 }

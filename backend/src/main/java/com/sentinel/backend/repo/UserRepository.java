@@ -18,5 +18,7 @@ public interface UserRepository extends JpaRepository<AppUser, Long> {
 
     long countByRole(Role role);
 
+    List<AppUser> findByRoleAndActiveTrue(Role role);
+
     long countByRoleAndStationId(Role role, Long stationId);
 }

@@ -10,6 +10,7 @@ import com.sentinel.backend.web.Dtos.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Locale;
 
@@ -47,6 +48,20 @@ public class AuthService {
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Wrong email or password"));
         if (!u.active) throw new ApiException(HttpStatus.FORBIDDEN, "This account has been deactivated");
         return new AuthResponse(jwt.issue(u), Mapper.user(u));
+    }
+
+    @Transactional
+    public UserDto changePassword(AuthUser me, ChangePasswordRequest req) {
+        AppUser u = users.findById(me.id()).orElseThrow(() -> ApiException.notFound("User"));
+        if (!encoder.matches(req.currentPassword(), u.passwordHash)) {
+            throw ApiException.badRequest("Your current password isn't right");
+        }
+        if (req.currentPassword().equals(req.newPassword())) {
+            throw ApiException.badRequest("Choose a password different from the current one");
+        }
+        u.passwordHash = encoder.encode(req.newPassword());
+        u.mustChangePassword = false;
+        return Mapper.user(u);
     }
 
     public UserDto me(AuthUser me) {

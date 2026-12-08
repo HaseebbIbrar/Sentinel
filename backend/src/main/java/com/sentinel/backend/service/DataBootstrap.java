@@ -32,6 +32,7 @@ public class DataBootstrap implements ApplicationRunner {
     private final OpenDataImporter importer;
     private final ModelService models;
     private final SampleDataService sampleData;
+    private final NotificationService notifications;
     private final boolean importEnabled;
     private final boolean seedSampleActivity;
     private final boolean seedDemoUsers;
@@ -39,7 +40,7 @@ public class DataBootstrap implements ApplicationRunner {
 
     public DataBootstrap(StationRepository stations, UserRepository users, CrimeRecordRepository records,
                          PasswordEncoder encoder, OpenDataImporter importer, ModelService models,
-                         SampleDataService sampleData,
+                         SampleDataService sampleData, NotificationService notifications,
                          @Value("${sentinel.import.enabled:true}") boolean importEnabled,
                          @Value("${sentinel.seed-sample-activity:true}") boolean seedSampleActivity,
                          @Value("${sentinel.seed-demo-users:true}") boolean seedDemoUsers,
@@ -51,6 +52,7 @@ public class DataBootstrap implements ApplicationRunner {
         this.importer = importer;
         this.models = models;
         this.sampleData = sampleData;
+        this.notifications = notifications;
         this.importEnabled = importEnabled;
         this.seedSampleActivity = seedSampleActivity;
         this.seedDemoUsers = seedDemoUsers;
@@ -85,6 +87,7 @@ public class DataBootstrap implements ApplicationRunner {
         // Sample reports and cases (added once) so every screen has something to show.
         sampleData.renameLegacyCitizen();
         if (seedSampleActivity && models.snapshot().isPresent()) sampleData.seed();
+        notifications.backfillIfEmpty();
         log.info("Sentinel backend ready.");
     }
 

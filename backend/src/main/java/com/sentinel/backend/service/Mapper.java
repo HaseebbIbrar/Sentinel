@@ -10,7 +10,7 @@ public final class Mapper {
     public static UserDto user(AppUser u) {
         return new UserDto(u.id, u.fullName, u.email, u.role.name(), u.badgeNumber, u.phone,
                 u.station != null ? u.station.id : null, u.station != null ? u.station.name : null,
-                u.active, u.createdAt);
+                u.active, u.createdAt, u.mustChangePassword);
     }
 
     public static StationDto station(Station s) {
@@ -38,6 +38,11 @@ public final class Mapper {
                 c.station != null ? c.station.id : null, c.station != null ? c.station.name : null,
                 o != null ? o.id : null, o != null ? o.fullName : null, o != null ? o.badgeNumber : null,
                 c.zoneIndex, c.riskPercentile, reporter, c.createdAt, c.updatedAt, c.closedAt);
+    }
+
+    public static NotificationDto notification(Notification n) {
+        return new NotificationDto(n.id, n.type, n.title, n.body, n.refType, n.refId, n.latitude, n.longitude,
+                n.read, n.createdAt);
     }
 
     public static NoteDto note(CaseNote n) {

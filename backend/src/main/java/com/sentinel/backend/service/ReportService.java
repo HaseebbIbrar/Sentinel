@@ -25,9 +25,12 @@ public class ReportService {
     private final CrimeRecordRepository records;
     private final CaseService caseService;
     private final ModelService models;
+    private final NotificationService notify;
 
     public ReportService(CrimeReportRepository reports, StationRepository stations, UserRepository users,
-                         CrimeRecordRepository records, CaseService caseService, ModelService models) {
+                         CrimeRecordRepository records, CaseService caseService, ModelService models,
+                         NotificationService notify) {
+        this.notify = notify;
         this.reports = reports;
         this.stations = stations;
         this.users = users;
@@ -59,6 +62,7 @@ public class ReportService {
                 .min(Comparator.comparingDouble(s -> GeoUtil.haversineKm(s.latitude, s.longitude, r.latitude, r.longitude)))
                 .orElse(null);
         reports.save(r);
+        notify.reportSubmitted(r);
         return dto(r, true);
     }
 
@@ -110,6 +114,7 @@ public class ReportService {
 
         InvestigationCase c = caseService.openFromReport(r, reviewer);
         r.caseId = c.id;
+        notify.reportVerified(r, c);
         return dto(r, false);
     }
 
@@ -121,6 +126,7 @@ public class ReportService {
         r.reviewNote = note.trim();
         r.reviewedBy = users.findById(me.id()).orElseThrow();
         r.reviewedAt = LocalDateTime.now();
+        notify.reportRejected(r);
         return dto(r, false);
     }
 

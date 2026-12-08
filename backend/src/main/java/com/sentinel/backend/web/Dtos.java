@@ -19,7 +19,13 @@ public final class Dtos {
                                   @Size(max = 30) String phone) {}
 
     public record UserDto(Long id, String fullName, String email, String role, String badgeNumber,
-                          String phone, Long stationId, String stationName, boolean active, LocalDateTime createdAt) {}
+                          String phone, Long stationId, String stationName, boolean active, LocalDateTime createdAt,
+                          boolean mustChangePassword) {}
+
+    public record ChangePasswordRequest(@NotBlank String currentPassword,
+                                        @NotBlank @Size(min = 8, max = 72) String newPassword) {}
+
+    public record ResetPasswordRequest(@NotBlank @Size(min = 8, max = 72) String newPassword) {}
 
     public record AuthResponse(String token, UserDto user) {}
 
@@ -112,6 +118,24 @@ public final class Dtos {
 
     public record ChatInfo(int intents, int examples, int features, double heldOutAccuracy, double macroF1,
                            int testQuestions, LocalDateTime trainedAt, long trainingMillis) {}
+
+    // -------------------------------------------------------- notifications
+    public record NotificationDto(Long id, String type, String title, String body, String refType, Long refId,
+                                  Double latitude, Double longitude, boolean read, LocalDateTime createdAt) {}
+
+    public record UnreadCount(long count) {}
+
+    // --------------------------------------------------------------- photos
+    public record PhotoDto(Long id, String source, String uploadedBy, String uploaderRole, String caption,
+                           String contentType, long sizeBytes, LocalDateTime createdAt) {}
+
+    // ------------------------------------------------------------------ SOS
+    public record SosRequest(@DecimalMin("-90") @DecimalMax("90") double latitude,
+                             @DecimalMin("-180") @DecimalMax("180") double longitude,
+                             Double accuracyMeters) {}
+
+    public record SosResponse(Long id, String stationName, String stationAddress, double distanceKm,
+                              boolean inArea, int alerted, String message) {}
 
     // ---------------------------------------------------------------- admin
     public record CreateUserRequest(@NotBlank @Size(max = 80) String fullName,
