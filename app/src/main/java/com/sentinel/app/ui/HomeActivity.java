@@ -44,6 +44,7 @@ public class HomeActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         if (isFinishing()) return;
         setContentView(R.layout.activity_home);
+        ensureLocalNetworkAccess();
         setupToolbar(findViewById(R.id.toolbar), "Sentinel", false);
 
         Models.User u = me();

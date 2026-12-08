@@ -33,13 +33,13 @@ public class DataBootstrap implements ApplicationRunner {
     private final ModelService models;
     private final boolean importEnabled;
     private final boolean seedDemoUsers;
-    private final int importTarget;
+    private final int refreshDays;
 
     public DataBootstrap(StationRepository stations, UserRepository users, CrimeRecordRepository records,
                          PasswordEncoder encoder, OpenDataImporter importer, ModelService models,
                          @Value("${sentinel.import.enabled:true}") boolean importEnabled,
                          @Value("${sentinel.seed-demo-users:true}") boolean seedDemoUsers,
-                         @Value("${sentinel.import.max-records:60000}") int importTarget) {
+                         @Value("${sentinel.import.refresh-days:7}") int refreshDays) {
         this.stations = stations;
         this.users = users;
         this.records = records;
@@ -48,7 +48,7 @@ public class DataBootstrap implements ApplicationRunner {
         this.models = models;
         this.importEnabled = importEnabled;
         this.seedDemoUsers = seedDemoUsers;
-        this.importTarget = importTarget;
+        this.refreshDays = refreshDays;
     }
 
     @Override
@@ -56,16 +56,20 @@ public class DataBootstrap implements ApplicationRunner {
         if (stations.count() == 0) seedStations();
         if (seedDemoUsers && users.count() == 0) seedUsers();
 
-        // Import (or top up, if an earlier import was cut short) the historical records.
+        // Import the historical records on first start, and refresh them (new crimes only)
+        // when the active model is more than a week old, so the hotspots stay current.
+        boolean loaded = models.loadActive();
+        boolean stale = loaded && models.snapshot().get().run().trainedAt
+                .isBefore(java.time.LocalDateTime.now().minusDays(refreshDays));
         int added = 0;
-        if (importEnabled && records.countBySource(RecordSource.OPEN_DATA) < importTarget * 0.9) {
+        if (importEnabled && (records.countBySource(RecordSource.OPEN_DATA) == 0 || stale)) {
             added = importer.importRecent();
         }
 
-        if (added > 0 || !models.loadActive()) {
+        if (added > 0 || !loaded) {
             long n = records.count();
             if (n >= 300) {
-                models.train("system (first start)");
+                models.train(loaded ? "system (weekly data refresh)" : "system (first start)");
             } else {
                 log.warn("Only {} crime records: the model will be trained once there is enough data.", n);
             }

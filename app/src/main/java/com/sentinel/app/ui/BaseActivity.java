@@ -1,9 +1,13 @@
 package com.sentinel.app.ui;
 
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -15,11 +19,22 @@ import com.sentinel.app.data.SessionManager;
 
 /** Session check, API access and toolbar set-up shared by every signed-in screen. */
 public abstract class BaseActivity extends AppCompatActivity {
+    /** Android 17 "local network protection": the backend runs on the local network (PC / 10.0.2.2). */
+    private static final String LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK";
+    private static final int ANDROID_17 = 37;
+
     protected SessionManager session;
+    private ActivityResultLauncher<String> localNetworkRequest;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        localNetworkRequest = registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+            if (!granted) {
+                android.widget.Toast.makeText(this,
+                        "Sentinel needs local network access to reach its server.", android.widget.Toast.LENGTH_LONG).show();
+            }
+        });
         session = new SessionManager(this);
         if (requiresLogin() && !session.isLoggedIn()) goToLogin();
     }
@@ -31,6 +46,14 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     protected boolean requiresLogin() { return true; }
+
+    /** Asks once for local-network access on Android 17+, where it is needed to reach the backend. */
+    protected void ensureLocalNetworkAccess() {
+        if (Build.VERSION.SDK_INT >= ANDROID_17
+                && checkSelfPermission(LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED) {
+            localNetworkRequest.launch(LOCAL_NETWORK);
+        }
+    }
 
     protected ApiService api() { return ApiClient.get(this); }
 

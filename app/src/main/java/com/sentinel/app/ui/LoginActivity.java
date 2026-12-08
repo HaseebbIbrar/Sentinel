@@ -40,6 +40,7 @@ public class LoginActivity extends BaseActivity {
             return;
         }
         setContentView(R.layout.activity_login);
+        ensureLocalNetworkAccess();
         TextInputEditText email = findViewById(R.id.input_email);
         TextInputEditText password = findViewById(R.id.input_password);
         MaterialButton signIn = findViewById(R.id.button_sign_in);
