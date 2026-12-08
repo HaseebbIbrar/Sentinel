@@ -94,11 +94,12 @@ public class LoginActivity extends BaseActivity {
         input.setPadding(pad, pad, pad, pad);
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.server_address)
-                .setMessage("Emulator: http://10.0.2.2:8081/\nPhone on the same Wi-Fi: http://<your PC's IP>:8081/")
+                .setMessage("Online: https://<your-service>.onrender.com/\nEmulator: http://10.0.2.2:8081/\nPhone on the same Wi-Fi: http://<your PC's IP>:8081/")
                 .setView(input)
                 .setPositiveButton("Save", (d, w) -> {
                     session.setServerUrl(input.getText().toString());
                     showServer();
+                    ensureLocalNetworkAccess();
                 })
                 .setNegativeButton("Cancel", null)
                 .show();

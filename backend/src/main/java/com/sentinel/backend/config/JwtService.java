@@ -19,8 +19,24 @@ public class JwtService {
 
     public JwtService(@Value("${sentinel.jwt.secret}") String secretBase64,
                       @Value("${sentinel.jwt.expiry-hours:12}") long expiryHours) {
-        this.key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(secretBase64));
+        this.key = Keys.hmacShaKeyFor(keyBytes(secretBase64));
         this.expiryMillis = expiryHours * 3600_000L;
+    }
+
+    /** A base64 secret of 32+ bytes is used as is; any other text is hashed to a 256-bit key. */
+    private static byte[] keyBytes(String secret) {
+        try {
+            byte[] b = Decoders.BASE64.decode(secret.trim());
+            if (b.length >= 32) return b;
+        } catch (RuntimeException ignored) {
+            // not base64: fall through
+        }
+        try {
+            return java.security.MessageDigest.getInstance("SHA-256")
+                    .digest(secret.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     public String issue(AppUser user) {

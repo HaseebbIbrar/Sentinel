@@ -47,9 +47,9 @@ public abstract class BaseActivity extends AppCompatActivity {
 
     protected boolean requiresLogin() { return true; }
 
-    /** Asks once for local-network access on Android 17+, where it is needed to reach the backend. */
+    /** Asks once for local-network access on Android 17+ when the backend is on the local network. */
     protected void ensureLocalNetworkAccess() {
-        if (Build.VERSION.SDK_INT >= ANDROID_17
+        if (Build.VERSION.SDK_INT >= ANDROID_17 && session.isLocalServer()
                 && checkSelfPermission(LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED) {
             localNetworkRequest.launch(LOCAL_NETWORK);
         }

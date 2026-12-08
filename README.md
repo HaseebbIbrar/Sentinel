@@ -77,6 +77,21 @@ Sentinel/
 3. **App.** Open the `Sentinel/` folder in Android Studio and run **app** on an emulator. On a real phone, tap the
    settings icon on the sign-in screen and set the server to `http://<your PC's Wi-Fi IP>:8081/`.
 
+### Hosting the backend online (phone use without the PC)
+
+`backend/Dockerfile` builds the backend into a container. It runs on Render's free web service with a free Neon
+PostgreSQL database. Settings come from environment variables set in the host's dashboard, never from the repository:
+
+| Variable | Value |
+|---|---|
+| `SPRING_DATASOURCE_URL` | `jdbc:postgresql://<neon host>/<database>?sslmode=require` |
+| `SPRING_DATASOURCE_USERNAME` | the Neon database user |
+| `SPRING_DATASOURCE_PASSWORD` | the Neon database password |
+| `SENTINEL_JWT_SECRET` | a long random value (Render's *Generate* button) |
+
+The port comes from `$PORT`. On a free plan the server sleeps after a while without requests, so the first request
+after a break takes about a minute. The model is stored in the database, so waking up does not retrain it.
+
 ### Demo accounts (created on first start)
 
 | Role | Email | Password |

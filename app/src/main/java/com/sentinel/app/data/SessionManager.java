@@ -39,6 +39,24 @@ public class SessionManager {
 
     public String serverUrl() { return prefs.getString("server", BuildConfig.API_BASE_URL); }
 
+    /** True when the server is on this Wi-Fi / the emulator host (needs Android 17 local network access). */
+    public boolean isLocalServer() {
+        String host = android.net.Uri.parse(serverUrl()).getHost();
+        if (host == null) return false;
+        if (host.equals("localhost") || host.endsWith(".local") || host.startsWith("10.")
+                || host.startsWith("192.168.") || host.startsWith("127.")) return true;
+        if (host.startsWith("172.")) {
+            String[] p = host.split("\\.");
+            try {
+                int second = Integer.parseInt(p[1]);
+                return second >= 16 && second <= 31;
+            } catch (RuntimeException e) {
+                return false;
+            }
+        }
+        return false;
+    }
+
     public void setServerUrl(String url) {
         String u = url.trim();
         if (!u.startsWith("http://") && !u.startsWith("https://")) u = "http://" + u;

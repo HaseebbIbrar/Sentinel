@@ -11,7 +11,7 @@
     <string name="no_account">New here? Create a citizen account</string>
     <string name="have_account">Already have an account? Sign in</string>
     <string name="demo_accounts">Demo accounts (tap to fill)</string>
-    <string name="server_unreachable">Can\'t reach the Sentinel server. Is the backend running, and is the server address right?</string>
+    <string name="server_unreachable">Can\'t reach the Sentinel server. If it is hosted online it may be waking up (up to a minute): try again shortly. Otherwise check that the backend is running and the server address is right.</string>
     <string name="session_expired">Your session expired. Please sign in again.</string>
     <string name="fill_all_fields">Please fill in every field.</string>
     <string name="server_address">Server address</string>
