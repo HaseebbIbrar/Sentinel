@@ -42,7 +42,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    android:text="Trained models" />
+                    android:text="@string/trained_models" />
                 <com.google.android.material.card.MaterialCardView
                     style="@style/Sentinel.Card"
                     android:layout_width="match_parent"
@@ -63,7 +63,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="12dp"
-                            android:text="Elbow curve: total within-zone spread (inertia) for each k tried; the chosen k is red"
+                            android:text="@string/elbow_curve_total_within_zone"
                             android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
                         <com.sentinel.app.view.BarChartView
@@ -76,7 +76,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="56dp"
                             android:layout_marginTop="12dp"
-                            android:text="Retrain models on all records"
+                            android:text="@string/retrain_models_on_all_records"
                             android:visibility="gone"
                             app:icon="@drawable/ic_sync" />
                     </LinearLayout>
@@ -87,7 +87,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    android:text="Crimes by hour of day" />
+                    android:text="@string/crimes_by_hour_of_day" />
                 <com.sentinel.app.view.BarChartView
                     android:id="@+id/chart_hour"
                     android:layout_width="match_parent"
@@ -99,7 +99,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    android:text="Crimes by day of week" />
+                    android:text="@string/crimes_by_day_of_week" />
                 <com.sentinel.app.view.BarChartView
                     android:id="@+id/chart_day"
                     android:layout_width="match_parent"
@@ -111,7 +111,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    android:text="Top crime types" />
+                    android:text="@string/top_crime_types" />
                 <com.sentinel.app.view.BarChartView
                     android:id="@+id/chart_category"
                     android:layout_width="match_parent"
@@ -123,7 +123,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    android:text="Crimes per month" />
+                    android:text="@string/crimes_per_month" />
                 <com.sentinel.app.view.BarChartView
                     android:id="@+id/chart_month"
                     android:layout_width="match_parent"
@@ -135,7 +135,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    android:text="Stations" />
+                    android:text="@string/stations" />
                 <LinearLayout
                     android:id="@+id/stations"
                     android:layout_width="match_parent"

@@ -22,7 +22,7 @@ public class CasesActivity extends ListActivity<Models.Case> {
         ChipGroup group = findViewById(R.id.filters);
         group.setSingleSelection(true);
         group.setSelectionRequired(true);
-        String[][] options = {{"ACTIVE", "Active"}, {"", "All"}, {"CLOSED", "Closed"}};
+        String[][] options = {{"ACTIVE", getString(R.string.filter_active)}, {"", getString(R.string.filter_all)}, {"CLOSED", getString(R.string.filter_closed)}};
         for (String[] o : options) {
             Chip c = new Chip(this);
             c.setText(o[1]);
@@ -39,7 +39,7 @@ public class CasesActivity extends ListActivity<Models.Case> {
 
     @Override
     protected String title() {
-        return hasRole("OFFICER") ? "My cases" : hasRole("SUPERVISOR") ? "Station cases" : "All cases";
+        return getString(hasRole("OFFICER") ? R.string.tile_my_cases : hasRole("SUPERVISOR") ? R.string.tile_station_cases : R.string.tile_all_cases);
     }
 
     @Override protected String emptyText() { return "No cases here."; }
@@ -49,8 +49,8 @@ public class CasesActivity extends ListActivity<Models.Case> {
         h.title.setText(c.caseNumber + "  " + Ui.pretty(c.category));
         Ui.pill(h.pill, Ui.pretty(c.priority), Ui.priorityColor(this, c.priority));
         h.subtitle.setText(c.title);
-        h.meta.setText((c.officerName != null ? c.officerName : "Unassigned") + "  ·  " + c.stationName
-                + "\nUpdated " + Ui.time(c.updatedAt));
+        h.meta.setText((c.officerName != null ? c.officerName : getString(R.string.unassigned)) + "  ·  " + c.stationName
+                + "\n" + getString(R.string.updated_at, Ui.time(c.updatedAt)));
         h.pill2.setVisibility(android.view.View.VISIBLE);
         Ui.pill(h.pill2, Ui.pretty(c.status), Ui.statusColor(this, c.status));
     }

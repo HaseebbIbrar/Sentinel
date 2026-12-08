@@ -172,8 +172,8 @@ public class ChatService {
         }
         String level = r.level().charAt(0) + r.level().substring(1).toLowerCase(Locale.ROOT);
         String where = r.distanceKm() * 1000 <= r.zone().radiusMeters
-                ? "You're inside hotspot zone " + r.zone().zoneIndex
-                : "The nearest hotspot zone is " + r.zone().zoneIndex + ", " + Math.round(r.distanceKm() * 1000) + " m away";
+                ? "You're inside hotspot zone " + (r.zone().zoneIndex + 1)
+                : "The nearest hotspot zone is " + (r.zone().zoneIndex + 1) + ", " + Math.round(r.distanceKm() * 1000) + " m away";
         String advice = switch (r.level()) {
             case "HIGH" -> "Stay in lit, busy places and keep valuables out of sight.";
             case "ELEVATED" -> "Above average for this hour, so stay alert.";
@@ -199,7 +199,7 @@ public class ChatService {
         List<String> busy = new ArrayList<>();
         for (int i = 0; i < 3; i++) quiet.add(hour(hours[i]));
         for (int i = 23; i > 20; i--) busy.add(hour(hours[i]));
-        return "For zone " + r.zone().zoneIndex + " today (Chicago time):\n• Quietest hours: " + String.join(", ", quiet)
+        return "For zone " + (r.zone().zoneIndex + 1) + " today (Chicago time):\n• Quietest hours: " + String.join(", ", quiet)
                 + "\n• Riskiest hours: " + String.join(", ", busy)
                 + "\nThe Safety Radar shows the full hour-by-hour chart.";
     }
@@ -209,7 +209,7 @@ public class ChatService {
         var map = models.hotspotMap();
         var top = map.zones().stream().max(Comparator.comparingDouble(z -> z.nowPercentile())).orElse(null);
         if (top == null) return "";
-        return "\nThe current model has " + map.zones().size() + " zones. The riskiest one this hour is zone " + top.zoneIndex()
+        return "\nThe current model has " + map.zones().size() + " zones. The riskiest one this hour is zone " + (top.zoneIndex() + 1)
                 + " (mostly " + CaseService.pretty(top.topCategory()).toLowerCase(Locale.ROOT) + ").";
     }
 
@@ -272,7 +272,7 @@ public class ChatService {
         zones.sort(Comparator.comparingDouble((com.sentinel.backend.web.Dtos.HotspotDto z) -> z.expectedNext3h()).reversed());
         StringBuilder sb = new StringBuilder("Zones with the most crime expected in the next 3 hours:");
         for (var z : zones.subList(0, Math.min(3, zones.size()))) {
-            sb.append("\n• Zone ").append(z.zoneIndex()).append(": ").append(z.expectedNext3h()).append(" expected, ")
+            sb.append("\n• Zone ").append(z.zoneIndex() + 1).append(": ").append(z.expectedNext3h()).append(" expected, ")
                     .append(z.nowLevel().toLowerCase(Locale.ROOT)).append(" risk, mostly ")
                     .append(CaseService.pretty(z.topCategory()).toLowerCase(Locale.ROOT));
         }

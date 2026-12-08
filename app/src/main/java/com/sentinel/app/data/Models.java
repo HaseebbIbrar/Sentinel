@@ -25,6 +25,7 @@ public final class Models {
         public Long id, stationId;
         public String fullName, email, role, badgeNumber, phone, stationName, createdAt;
         public boolean active;
+        public boolean mustChangePassword;
     }
 
     public static class AuthResponse {
@@ -203,5 +204,55 @@ public final class Models {
     public static class ChatInfo {
         public int intents, examples, features, testQuestions;
         public double heldOutAccuracy, macroF1;
+    }
+
+    // ------------------------------------------------------- notifications
+    public static class Notification {
+        public long id;
+        public String type, title, body, refType, createdAt;
+        public Long refId;
+        public Double latitude, longitude;
+        public boolean read;
+    }
+
+    public static class UnreadCount { public long count; }
+
+    // -------------------------------------------------------------- photos
+    public static class Photo {
+        public long id, sizeBytes;
+        public String source, uploadedBy, uploaderRole, caption, contentType, createdAt;
+    }
+
+    // ----------------------------------------------------------------- SOS
+    public static class SosRequest {
+        public double latitude, longitude;
+        public Double accuracyMeters;
+        public SosRequest(double latitude, double longitude, Double accuracyMeters) {
+            this.latitude = latitude;
+            this.longitude = longitude;
+            this.accuracyMeters = accuracyMeters;
+        }
+    }
+
+    public static class SosResponse {
+        public long id;
+        public String stationName, stationAddress, message;
+        public double distanceKm;
+        public boolean inArea;
+        public int alerted;
+    }
+
+    // ----------------------------------------------------------- passwords
+    public static class ChangePassword {
+        public String currentPassword, newPassword;
+        public ChangePassword(String currentPassword, String newPassword) {
+            this.currentPassword = currentPassword;
+            this.newPassword = newPassword;
+        }
+    }
+
+    public static class ResetPassword {
+        public String newPassword;
+        public ResetPassword(String newPassword) { this.newPassword = newPassword; }
     }
 }

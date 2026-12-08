@@ -43,14 +43,14 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Risk right now" />
+                        android:text="@string/risk_right_now" />
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/mode_overall"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Overall density" />
+                        android:text="@string/overall_density" />
                 </com.google.android.material.button.MaterialButtonToggleGroup>
                 <LinearLayout
                     android:id="@+id/legend"
@@ -76,7 +76,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|end"
             android:layout_margin="16dp"
-            android:contentDescription="My location"
+            android:contentDescription="@string/my_location"
             app:srcCompat="@drawable/ic_my_location" />
     </FrameLayout>
 </LinearLayout>

@@ -18,7 +18,7 @@ public class MapPickerActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         if (isFinishing()) return;
         setContentView(R.layout.activity_map_picker);
-        setupToolbar(findViewById(R.id.toolbar), "Pick a place", true);
+        setupToolbar(findViewById(R.id.toolbar), getString(R.string.pick_place), true);
         double[] last = session.lastPoint();
         map = findViewById(R.id.map);
         MapUtil.setup(map, new GeoPoint(last[0], last[1]), 14.5);

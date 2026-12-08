@@ -41,10 +41,11 @@ public abstract class BaseActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        Ui.attach(this);
         localNetworkRequest = registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
             if (!granted) {
                 android.widget.Toast.makeText(this,
-                        "Sentinel needs local network access to reach its server.", android.widget.Toast.LENGTH_LONG).show();
+                        getString(R.string.need_local_network), android.widget.Toast.LENGTH_LONG).show();
             }
         });
         session = new SessionManager(this);
@@ -54,6 +55,7 @@ public abstract class BaseActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        Ui.attach(this);
         if (requiresLogin() && !session.isLoggedIn() && !isFinishing()) goToLogin();
     }
 

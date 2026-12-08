@@ -36,7 +36,7 @@ public class HotspotMapActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         if (isFinishing()) return;
         setContentView(R.layout.activity_hotspot_map);
-        setupToolbar(findViewById(R.id.toolbar), "Hotspot map", true);
+        setupToolbar(findViewById(R.id.toolbar), getString(R.string.tile_map), true);
         location = new LocationHelper(this);
         map = findViewById(R.id.map);
         MapUtil.setup(map, MapUtil.DEFAULT_CENTER, 13.3);
@@ -54,7 +54,7 @@ public class HotspotMapActivity extends BaseActivity {
             @Override public void onLocation(double lat, double lon) {
                 GeoPoint p = new GeoPoint(lat, lon);
                 if (me != null) map.getOverlays().remove(me);
-                me = MapUtil.marker(map, lat, lon, MapUtil.dotIcon(HotspotMapActivity.this, getColor(R.color.cyan_400), 20), "You");
+                me = MapUtil.marker(map, lat, lon, MapUtil.dotIcon(HotspotMapActivity.this, getColor(R.color.cyan_400), 20), getString(R.string.you));
                 map.getOverlays().add(me);
                 map.getController().animateTo(p);
                 map.invalidate();
@@ -103,11 +103,10 @@ public class HotspotMapActivity extends BaseActivity {
             });
             map.getOverlays().add(c);
             map.getOverlays().add(MapUtil.marker(map, z.latitude, z.longitude,
-                    MapUtil.numberIcon(this, String.valueOf(z.zoneIndex + 1), color), "Zone " + (z.zoneIndex + 1)));
+                    MapUtil.numberIcon(this, String.valueOf(z.zoneIndex + 1), color), getString(R.string.zone_n, z.zoneIndex + 1)));
         }
         for (Object o : keep) map.getOverlays().add((Marker) o);
-        ((TextView) findViewById(R.id.info)).setText(String.format(Locale.US,
-                "%d zones · model v%d · city time %s · tap a zone",
+        ((TextView) findViewById(R.id.info)).setText(getString(R.string.map_info,
                 data.zones.size(), data.modelVersion, Ui.time(data.cityTime)));
         map.invalidate();
     }
@@ -115,15 +114,11 @@ public class HotspotMapActivity extends BaseActivity {
     private void showZone(Models.Hotspot z) {
         BottomSheetDialog sheet = new BottomSheetDialog(this);
         View v = getLayoutInflater().inflate(R.layout.sheet_zone, null);
-        ((TextView) v.findViewById(R.id.zone_title)).setText("Zone " + (z.zoneIndex + 1));
-        Ui.pill(v.findViewById(R.id.zone_level), "Now: " + Ui.pretty(z.nowLevel), Ui.levelColor(this, z.nowLevel));
-        String stats = String.format(Locale.US,
-                "%,d crimes in the data  ·  radius %.0f m\n"
-                        + "Density %.0f crimes/km² (%s percentile, %s overall)\n"
-                        + "Busiest: %s around %s  ·  arrests in %.0f%% of cases\n"
-                        + "Forecast for the next 3 hours: %.2f crimes (%s percentile now)",
+        ((TextView) v.findViewById(R.id.zone_title)).setText(getString(R.string.zone_n, z.zoneIndex + 1));
+        Ui.pill(v.findViewById(R.id.zone_level), getString(R.string.now_level, Ui.pretty(z.nowLevel)), Ui.levelColor(this, z.nowLevel));
+        String stats = getString(R.string.zone_stats,
                 z.crimeCount, z.radiusMeters, z.densityPerKm2, Ui.ordinal(z.densityPercentile), Ui.pretty(z.riskLevel),
-                Ui.DAYS[Math.max(0, Math.min(6, z.peakDay - 1))], Ui.hour(z.peakHour), z.arrestRate * 100,
+                Ui.day(z.peakDay), Ui.hour(z.peakHour), z.arrestRate * 100,
                 z.expectedNext3h, Ui.ordinal(z.nowPercentile));
         ((TextView) v.findViewById(R.id.zone_stats)).setText(stats);
         List<String> labels = new ArrayList<>();

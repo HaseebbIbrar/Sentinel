@@ -45,11 +45,16 @@ public class HomeActivity extends BaseActivity {
         if (isFinishing()) return;
         setContentView(R.layout.activity_home);
         ensureLocalNetworkAccess();
-        setupToolbar(findViewById(R.id.toolbar), "Sentinel", false);
+        setupToolbar(findViewById(R.id.toolbar), getString(R.string.app_name), false);
 
         Models.User u = me();
+        if (u.mustChangePassword) {
+            startActivity(new Intent(this, ChangePasswordActivity.class).putExtra(ChangePasswordActivity.FORCED, true));
+            finish();
+            return;
+        }
         int h = LocalTime.now().getHour();
-        ((TextView) findViewById(R.id.greeting)).setText(h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening");
+        ((TextView) findViewById(R.id.greeting)).setText(getString(h < 12 ? R.string.good_morning : h < 17 ? R.string.good_afternoon : R.string.good_evening));
         ((TextView) findViewById(R.id.name)).setText(u.fullName);
         Ui.pill(findViewById(R.id.role), roleLabel(u.role), getColor(R.color.cyan_400));
         TextView station = findViewById(R.id.station);
@@ -66,52 +71,46 @@ public class HomeActivity extends BaseActivity {
     protected boolean introduceChatButton() { return true; }
 
     static String roleLabel(String role) {
-        switch (role) {
-            case "OFFICER": return "Investigating Officer";
-            case "SUPERVISOR": return "Station Supervisor";
-            case "HEAD": return "Department Head";
-            case "ADMIN": return "Administrator";
-            default: return "Citizen";
-        }
+        return Ui.pretty("ROLE_" + (role == null ? "CITIZEN" : role));
     }
 
     private List<Tile> tilesFor(String role) {
         List<Tile> t = new ArrayList<>();
-        Tile radar = new Tile(R.drawable.ic_radar, "Safety radar", "Live risk where you are", SafetyRadarActivity.class, null);
-        Tile map = new Tile(R.drawable.ic_map, "Hotspot map", "Zones found by K-means", HotspotMapActivity.class, null);
-        Tile chat = new Tile(R.drawable.ic_chat, "Support chat", "Ask Sentinel's assistant", ChatActivity.class, null);
+        Tile radar = new Tile(R.drawable.ic_radar, getString(R.string.tile_radar), getString(R.string.tile_radar_sub), SafetyRadarActivity.class, null);
+        Tile map = new Tile(R.drawable.ic_map, getString(R.string.tile_map), getString(R.string.tile_map_sub), HotspotMapActivity.class, null);
+        Tile chat = new Tile(R.drawable.ic_chat, getString(R.string.tile_chat), getString(R.string.tile_chat_sub), ChatActivity.class, null);
         switch (role) {
             case "CITIZEN":
-                t.add(new Tile(R.drawable.ic_report, "Report a crime", "Send it to the nearest station", ReportCrimeActivity.class, null));
-                t.add(new Tile(R.drawable.ic_list, "My reports", "Follow what happened", MyReportsActivity.class, null));
+                t.add(new Tile(R.drawable.ic_report, getString(R.string.tile_report), getString(R.string.tile_report_sub), ReportCrimeActivity.class, null));
+                t.add(new Tile(R.drawable.ic_list, getString(R.string.tile_my_reports), getString(R.string.tile_my_reports_sub), MyReportsActivity.class, null));
                 t.add(radar);
                 t.add(map);
                 break;
             case "OFFICER":
-                t.add(new Tile(R.drawable.ic_folder, "My cases", "Cases assigned to you", CasesActivity.class, null));
-                t.add(new Tile(R.drawable.ic_navigation, "Patrol route", "Forecast-driven plan", PatrolPlanActivity.class, null));
+                t.add(new Tile(R.drawable.ic_folder, getString(R.string.tile_my_cases), getString(R.string.tile_my_cases_sub), CasesActivity.class, null));
+                t.add(new Tile(R.drawable.ic_navigation, getString(R.string.tile_patrol_route), getString(R.string.tile_patrol_route_sub), PatrolPlanActivity.class, null));
                 t.add(map);
                 t.add(radar);
                 break;
             case "SUPERVISOR":
-                t.add(new Tile(R.drawable.ic_inbox, "Review reports", "Verify or reject", ReviewQueueActivity.class, null));
-                t.add(new Tile(R.drawable.ic_folder, "Station cases", "Assign and track", CasesActivity.class, null));
-                t.add(new Tile(R.drawable.ic_navigation, "Patrol planner", "Route for the next shift", PatrolPlanActivity.class, null));
+                t.add(new Tile(R.drawable.ic_inbox, getString(R.string.tile_review), getString(R.string.tile_review_sub), ReviewQueueActivity.class, null));
+                t.add(new Tile(R.drawable.ic_folder, getString(R.string.tile_station_cases), getString(R.string.tile_station_cases_sub), CasesActivity.class, null));
+                t.add(new Tile(R.drawable.ic_navigation, getString(R.string.tile_planner), getString(R.string.tile_planner_sub), PatrolPlanActivity.class, null));
                 t.add(map);
                 t.add(radar);
                 break;
             case "HEAD":
-                t.add(new Tile(R.drawable.ic_chart, "Analytics & models", "Trends, retrain models", AnalyticsActivity.class, null));
-                t.add(new Tile(R.drawable.ic_folder, "All cases", "Every station", CasesActivity.class, null));
-                t.add(new Tile(R.drawable.ic_inbox, "Review reports", "All stations", ReviewQueueActivity.class, null));
-                t.add(new Tile(R.drawable.ic_navigation, "Patrol planner", "Any station", PatrolPlanActivity.class, null));
+                t.add(new Tile(R.drawable.ic_chart, getString(R.string.tile_analytics_models), getString(R.string.tile_analytics_models_sub), AnalyticsActivity.class, null));
+                t.add(new Tile(R.drawable.ic_folder, getString(R.string.tile_all_cases), getString(R.string.tile_all_cases_sub), CasesActivity.class, null));
+                t.add(new Tile(R.drawable.ic_inbox, getString(R.string.tile_review_all), getString(R.string.tile_review_all_sub), ReviewQueueActivity.class, null));
+                t.add(new Tile(R.drawable.ic_navigation, getString(R.string.tile_planner_any), getString(R.string.tile_planner_any_sub), PatrolPlanActivity.class, null));
                 t.add(map);
                 t.add(radar);
                 break;
             case "ADMIN":
-                t.add(new Tile(R.drawable.ic_group, "Users", "Create officers, deactivate", AdminUsersActivity.class, null));
-                t.add(new Tile(R.drawable.ic_chart, "Analytics", "System overview", AnalyticsActivity.class, null));
-                t.add(new Tile(R.drawable.ic_folder, "All cases", "Read-only overview", CasesActivity.class, null));
+                t.add(new Tile(R.drawable.ic_group, getString(R.string.tile_users), getString(R.string.tile_users_sub), AdminUsersActivity.class, null));
+                t.add(new Tile(R.drawable.ic_chart, getString(R.string.tile_analytics), getString(R.string.tile_analytics_sub), AnalyticsActivity.class, null));
+                t.add(new Tile(R.drawable.ic_folder, getString(R.string.tile_all_cases_ro), getString(R.string.tile_all_cases_ro_sub), CasesActivity.class, null));
                 t.add(map);
                 break;
             default:
@@ -155,17 +154,60 @@ public class HomeActivity extends BaseActivity {
         }
     }
 
+    private TextView badge;
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_home, menu);
+        View bell = menu.findItem(R.id.action_notifications).getActionView();
+        if (bell != null) {
+            badge = bell.findViewById(R.id.badge);
+            bell.setOnClickListener(v -> startActivity(new Intent(this, NotificationsActivity.class)));
+            bell.setTooltipText(getString(R.string.notifications));
+        }
+        View sos = menu.findItem(R.id.action_sos).getActionView();
+        if (sos != null) sos.findViewById(R.id.sos_button).setOnClickListener(v -> startActivity(new Intent(this, SosActivity.class)));
+        refreshBadge();
         return true;
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        refreshBadge();
+    }
+
+    /** Unread count on the bell (checked every time the home screen comes back). */
+    private void refreshBadge() {
+        if (badge == null || !session.isLoggedIn()) return;
+        api().unreadCount().enqueue(new com.sentinel.app.data.ApiCallback<Models.UnreadCount>(this) {
+            @Override public void onSuccess(Models.UnreadCount c) {
+                if (badge == null) return;
+                badge.setText(c.count > 99 ? "99+" : String.valueOf(c.count));
+                show(badge, c.count > 0);
+            }
+            @Override public void onError(int code, String message) { /* the bell just shows no count */ }
+        });
+    }
+
+    @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == R.id.action_sign_out) {
+        int id = item.getItemId();
+        if (id == R.id.action_sign_out) {
             session.clear();
             goToLogin();
+            return true;
+        } else if (id == R.id.action_change_password) {
+            startActivity(new Intent(this, ChangePasswordActivity.class));
+            return true;
+        } else if (id == R.id.action_language) {
+            Lang.choose(this);
+            return true;
+        } else if (id == R.id.action_notifications) {
+            startActivity(new Intent(this, NotificationsActivity.class));
+            return true;
+        } else if (id == R.id.action_sos) {
+            startActivity(new Intent(this, SosActivity.class));
             return true;
         }
         return super.onOptionsItemSelected(item);

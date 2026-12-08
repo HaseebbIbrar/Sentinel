@@ -35,7 +35,7 @@ public class PatrolPlanActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         if (isFinishing()) return;
         setContentView(R.layout.activity_patrol_plan);
-        setupToolbar(findViewById(R.id.toolbar), hasRole("OFFICER") ? "Patrol route" : "Patrol planner", true);
+        setupToolbar(findViewById(R.id.toolbar), getString(hasRole("OFFICER") ? R.string.tile_patrol_route : R.string.tile_planner), true);
         map = findViewById(R.id.map);
         MapUtil.setup(map, MapUtil.DEFAULT_CENTER, 13.0);
         MapUtil.keepTouches(map);
@@ -58,8 +58,8 @@ public class PatrolPlanActivity extends BaseActivity {
         stationInput.setOnItemClickListener((p, v, pos, idd) -> stationId = stations.get(pos).id);
 
         MaterialAutoCompleteTextView dayInput = findViewById(R.id.input_day);
-        dayInput.setSimpleItems(Ui.DAYS);
-        dayInput.setText(Ui.DAYS[day - 1], false);
+        dayInput.setSimpleItems(Ui.days());
+        dayInput.setText(Ui.day(day), false);
         dayInput.setOnItemClickListener((p, v, pos, idd) -> day = pos + 1);
 
         Slider start = findViewById(R.id.slider_start);
@@ -68,9 +68,9 @@ public class PatrolPlanActivity extends BaseActivity {
         start.setValue(LocalDateTime.now().getHour());
         TextView ls = findViewById(R.id.label_start), lh = findViewById(R.id.label_hours), lst = findViewById(R.id.label_stops);
         Runnable labels = () -> {
-            ls.setText("Shift starts at " + Ui.hour((int) start.getValue()));
-            lh.setText("Shift length: " + (int) hours.getValue() + " h");
-            lst.setText("Stops: " + (int) stops.getValue());
+            ls.setText(getString(R.string.shift_starts, Ui.hour((int) start.getValue())));
+            lh.setText(getString(R.string.shift_length, (int) hours.getValue()));
+            lst.setText(getString(R.string.stops_n, (int) stops.getValue()));
         };
         labels.run();
         start.addOnChangeListener((s, v, u) -> labels.run());
@@ -107,7 +107,7 @@ public class PatrolPlanActivity extends BaseActivity {
         map.getOverlays().add(line);
         for (Models.PatrolStop s : p.stops) {
             map.getOverlays().add(MapUtil.marker(map, s.latitude, s.longitude,
-                    MapUtil.numberIcon(this, String.valueOf(s.order), Ui.levelColor(this, s.level)), "Stop " + s.order));
+                    MapUtil.numberIcon(this, String.valueOf(s.order), Ui.levelColor(this, s.level)), getString(R.string.stop_n, s.order)));
         }
         map.getOverlays().add(MapUtil.marker(map, p.stationLat, p.stationLon, MapUtil.numberIcon(this, "S", getColor(R.color.cyan_400)), p.stationName));
         map.zoomToBoundingBox(BoundingBox.fromGeoPoints(route).increaseByScale(1.3f), false);
@@ -118,7 +118,7 @@ public class PatrolPlanActivity extends BaseActivity {
         box.removeAllViews();
         for (Models.PatrolStop s : p.stops) {
             TextView t = new TextView(this);
-            t.setText(String.format(Locale.US, "%d.  %s  ·  Zone %d  ·  %s risk\n     %.1f km leg · %.2f crimes expected this shift · mostly %s",
+            t.setText(getString(R.string.patrol_stop,
                     s.order, s.arriveAt, s.zoneIndex + 1, Ui.pretty(s.level), s.legKm, s.expectedIncidents, Ui.pretty(s.topCategory).toLowerCase(Locale.ROOT)));
             t.setTextColor(getColor(R.color.text_primary));
             int pad = Ui.dp(this, 10);

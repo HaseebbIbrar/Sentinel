@@ -38,7 +38,7 @@ public class SafetyRadarActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         if (isFinishing()) return;
         setContentView(R.layout.activity_safety_radar);
-        setupToolbar(findViewById(R.id.toolbar), "Safety radar", true);
+        setupToolbar(findViewById(R.id.toolbar), getString(R.string.tile_radar), true);
         radar = findViewById(R.id.radar);
         location = new LocationHelper(this);
         picker = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), res -> {
@@ -51,7 +51,7 @@ public class SafetyRadarActivity extends BaseActivity {
         findViewById(R.id.button_locate).setOnClickListener(v -> location.request(new LocationHelper.Callback() {
             @Override public void onLocation(double la, double lo) { check(la, lo); }
             @Override public void onUnavailable(String reason) {
-                Toast.makeText(SafetyRadarActivity.this, reason + ". Use Pick on map instead.", Toast.LENGTH_LONG).show();
+                Toast.makeText(SafetyRadarActivity.this, getString(R.string.location_pick_map, reason), Toast.LENGTH_LONG).show();
             }
         }));
 
@@ -72,7 +72,7 @@ public class SafetyRadarActivity extends BaseActivity {
         lat = la;
         lon = lo;
         session.setLastPoint(la, lo);
-        ((TextView) findViewById(R.id.place)).setText(String.format(Locale.US, "Checking %.5f, %.5f", la, lo));
+        ((TextView) findViewById(R.id.place)).setText(getString(R.string.checking_place, la, lo));
         show(findViewById(R.id.progress), true);
         api().risk(la, lo).enqueue(new ApiCallback<Models.RiskNow>(this) {
             @Override public void onSuccess(Models.RiskNow r) { render(r); }
@@ -86,18 +86,17 @@ public class SafetyRadarActivity extends BaseActivity {
         radar.setBlips(nearbyBlips());
 
         TextView level = findViewById(R.id.level);
-        level.setText(r.covered ? Ui.pretty(r.level).toUpperCase(Locale.ROOT) + " RISK" : "NO DATA");
+        level.setText(r.covered ? getString(R.string.level_risk, Ui.pretty(r.level)).toUpperCase(Locale.getDefault()) : getString(R.string.no_data));
         level.setTextColor(color);
         TextView detail = findViewById(R.id.level_detail);
         if (r.covered) {
-            detail.setText(String.format(Locale.US, "Zone %d · %s percentile for this hour · %.2f crimes expected in the next 3 h\n%s, %s the zone (%.0f m from its centre)",
-                    r.zoneIndex + 1, Ui.ordinal(r.percentile), r.expectedNext3h, Ui.time(r.cityTime),
-                    r.insideZone ? "inside" : "near", r.distanceMeters));
+            detail.setText(getString(r.insideZone ? R.string.radar_detail_inside : R.string.radar_detail_near,
+                    r.zoneIndex + 1, Ui.ordinal(r.percentile), r.expectedNext3h, Ui.time(r.cityTime), r.distanceMeters));
         } else {
-            detail.setText(String.format(Locale.US, "Nearest zone is %.1f km away", r.distanceMeters / 1000));
+            detail.setText(getString(R.string.nearest_zone_km, r.distanceMeters / 1000));
         }
         ((TextView) findViewById(R.id.advice)).setText(r.advice);
-        ((TextView) findViewById(R.id.place)).setText(String.format(Locale.US, "Location %.5f, %.5f", lat, lon));
+        ((TextView) findViewById(R.id.place)).setText(getString(R.string.location_coords, lat, lon));
 
         BarChartView hourly = findViewById(R.id.hourly);
         List<String> hl = new ArrayList<>();

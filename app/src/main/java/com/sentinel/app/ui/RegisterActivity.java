@@ -21,7 +21,7 @@ public class RegisterActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
-        setupToolbar(findViewById(R.id.toolbar), "Create citizen account", true);
+        setupToolbar(findViewById(R.id.toolbar), getString(R.string.create_account), true);
 
         TextInputEditText name = findViewById(R.id.input_name);
         TextInputEditText email = findViewById(R.id.input_email);
@@ -37,7 +37,7 @@ public class RegisterActivity extends BaseActivity {
                 return;
             }
             if (p.length() < 8) {
-                password.setError("Use at least 8 characters");
+                password.setError(getString(R.string.password_short));
                 return;
             }
             create.setEnabled(false);

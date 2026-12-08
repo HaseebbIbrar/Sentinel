@@ -80,8 +80,7 @@ public class ChatActivity extends BaseActivity {
         });
 
         String first = firstName(me().fullName);
-        add(new Msg(false, "Hi " + first + "! I'm Sentinel's support assistant. Ask me about your reports, cases, "
-                + "the risk where you are, or safety tips. You can also tap a suggestion below.", null));
+        add(new Msg(false, getString(R.string.chat_welcome, first), null));
         showSuggestions(defaults(me().role));
         loadModelInfo();
     }
@@ -90,9 +89,7 @@ public class ChatActivity extends BaseActivity {
         TextView info = findViewById(R.id.model_info);
         api().chatInfo().enqueue(new ApiCallback<Models.ChatInfo>(this) {
             @Override public void onSuccess(Models.ChatInfo i) {
-                info.setText(String.format(Locale.US,
-                        "Own model, trained from scratch · %d topics · %,d example questions · %.0f%% right on questions it never saw",
-                        i.intents, i.examples, i.heldOutAccuracy));
+                info.setText(getString(R.string.chat_model_info, i.intents, i.examples, i.heldOutAccuracy));
             }
             @Override public void onError(int code, String message) { /* keep the default line */ }
         });
@@ -109,13 +106,13 @@ public class ChatActivity extends BaseActivity {
         waiting = true;
         send.setEnabled(false);
         add(new Msg(true, text, null));
-        Msg typing = new Msg(false, "Thinking…", null);
+        Msg typing = new Msg(false, getString(R.string.chat_thinking), null);
         add(typing);
         double[] p = session.lastPoint(); // the place last used on the radar / report screens
         api().chat(new Models.ChatRequest(text, p[0], p[1])).enqueue(new ApiCallback<Models.ChatReply>(this) {
             @Override public void onSuccess(Models.ChatReply r) {
-                String meta = "unknown".equals(r.intent) ? "not sure what you meant"
-                        : Ui.pretty(r.intent).toLowerCase(Locale.US) + " · " + Math.round(r.confidence * 100) + "% sure";
+                String meta = "unknown".equals(r.intent) ? getString(R.string.chat_unsure)
+                        : getString(R.string.chat_meta, Ui.prettyEn(r.intent).toLowerCase(Locale.US), Math.round(r.confidence * 100));
                 replace(typing, new Msg(false, r.reply, meta));
                 if (r.suggestions != null && !r.suggestions.isEmpty()) showSuggestions(r.suggestions);
             }

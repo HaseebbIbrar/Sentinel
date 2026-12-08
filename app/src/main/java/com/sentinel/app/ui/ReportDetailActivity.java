@@ -18,6 +18,7 @@ import org.osmdroid.views.MapView;
 public class ReportDetailActivity extends BaseActivity {
     private long id;
     private MapView map;
+    private PhotoSection photoSection;
 
     public static void start(Context c, long id) {
         c.startActivity(new Intent(c, ReportDetailActivity.class).putExtra("id", id));
@@ -28,11 +29,12 @@ public class ReportDetailActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         if (isFinishing()) return;
         setContentView(R.layout.activity_report_detail);
-        setupToolbar(findViewById(R.id.toolbar), "Report", true);
+        setupToolbar(findViewById(R.id.toolbar), getString(R.string.type_report), true);
         id = getIntent().getLongExtra("id", -1);
         map = findViewById(R.id.map);
         MapUtil.setup(map, MapUtil.DEFAULT_CENTER, 15.5);
         MapUtil.keepTouches(map);
+        photoSection = new PhotoSection(this, () -> api().reportPhotos(id), part -> api().addReportPhoto(id, part));
         load();
     }
 
@@ -42,37 +44,40 @@ public class ReportDetailActivity extends BaseActivity {
             @Override public void onSuccess(Models.Report r) { render(r); }
             @Override public void onFinally() { show(findViewById(R.id.progress), false); }
         });
+        photoSection.reload();
     }
 
     private void render(Models.Report r) {
         ((TextView) findViewById(R.id.category)).setText(Ui.pretty(r.category));
         Ui.pill(findViewById(R.id.status), Ui.pretty(r.status), Ui.statusColor(this, r.status));
-        String meta = "Report #" + r.id + "\nHappened: " + Ui.time(r.occurredAt) + "\nReported: " + Ui.time(r.createdAt)
-                + "\nBy: " + r.reporterName + (r.reporterPhone != null ? " (" + r.reporterPhone + ")" : "")
-                + (r.address != null ? "\nAt: " + r.address : "")
-                + (r.stationName != null ? "\nStation: " + r.stationName : "");
+        String meta = getString(R.string.report_number, r.id) + "\n" + getString(R.string.happened_at, Ui.time(r.occurredAt))
+                + "\n" + getString(R.string.reported_at, Ui.time(r.createdAt))
+                + "\n" + getString(R.string.reported_by, r.reporterName + (r.reporterPhone != null ? " (" + r.reporterPhone + ")" : ""))
+                + (r.address != null ? "\n" + getString(R.string.at_place, r.address) : "")
+                + (r.stationName != null ? "\n" + getString(R.string.station_name, r.stationName) : "");
         ((TextView) findViewById(R.id.meta)).setText(meta);
         ((TextView) findViewById(R.id.description)).setText(r.description);
 
         GeoPoint p = new GeoPoint(r.latitude, r.longitude);
         map.getOverlays().clear();
-        map.getOverlays().add(MapUtil.marker(map, r.latitude, r.longitude, MapUtil.dotIcon(this, getColor(R.color.rose_500), 22), "Incident"));
+        map.getOverlays().add(MapUtil.marker(map, r.latitude, r.longitude, MapUtil.dotIcon(this, getColor(R.color.rose_500), 22), getString(R.string.incident)));
         map.getController().setCenter(p);
         map.invalidate();
 
         TextView risk = findViewById(R.id.risk);
         if (r.riskLevel != null) {
-            risk.setText("Model forecast at that place and hour: " + Ui.pretty(r.riskLevel) + " risk ("
-                    + Ui.ordinal(r.riskPercentile) + " percentile of all zone-hours).");
+            risk.setText(getString(R.string.report_forecast, Ui.pretty(r.riskLevel), Ui.ordinal(r.riskPercentile)));
             risk.setTextColor(Ui.levelColor(this, r.riskLevel));
         } else {
-            risk.setText("Outside the area covered by the crime data, so there is no forecast.");
+            risk.setText(R.string.outside_area);
         }
 
         TextView review = findViewById(R.id.review);
         show(review, r.reviewNote != null && !r.reviewNote.isEmpty());
-        if (r.reviewNote != null) review.setText("Station note: " + r.reviewNote);
+        if (r.reviewNote != null) review.setText(getString(R.string.station_note, r.reviewNote));
 
+        // the reporter can add more evidence while the report is open; reviewers can too
+        photoSection.setCanAdd(!"REJECTED".equals(r.status) && !hasRole("ADMIN", "OFFICER"));
         boolean staff = hasRole("SUPERVISOR", "HEAD");
         show(findViewById(R.id.actions), staff && "SUBMITTED".equals(r.status));
         findViewById(R.id.button_verify).setOnClickListener(v -> review(true));
@@ -84,25 +89,24 @@ public class ReportDetailActivity extends BaseActivity {
 
     private void review(boolean verify) {
         EditText note = new EditText(this);
-        note.setHint(verify ? "Note for the case (optional)" : "Reason for the citizen (required)");
+        note.setHint(verify ? R.string.verify_note_hint : R.string.reject_reason_hint);
         int pad = Ui.dp(this, 20);
         note.setPadding(pad, pad, pad, pad);
         new MaterialAlertDialogBuilder(this)
-                .setTitle(verify ? "Verify and open a case?" : "Reject this report?")
-                .setMessage(verify ? "A case is opened with a priority set from the forecast risk, and the report becomes training data for the next model run."
-                        : "The citizen will see your reason.")
+                .setTitle(verify ? R.string.verify_title : R.string.reject_title)
+                .setMessage(verify ? R.string.verify_message : R.string.reject_message)
                 .setView(note)
-                .setPositiveButton(verify ? "Verify" : "Reject", (d, w) -> {
+                .setPositiveButton(verify ? R.string.verify : R.string.reject, (d, w) -> {
                     Models.Review body = new Models.Review(note.getText().toString().trim());
                     ApiCallback<Models.Report> cb = new ApiCallback<Models.Report>(this) {
                         @Override public void onSuccess(Models.Report r) {
-                            Toast.makeText(ReportDetailActivity.this, verify ? "Verified. Case opened." : "Rejected", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(ReportDetailActivity.this, verify ? R.string.verified_done : R.string.rejected_done, Toast.LENGTH_SHORT).show();
                             render(r);
                         }
                     };
                     if (verify) api().verify(id, body).enqueue(cb); else api().reject(id, body).enqueue(cb);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.cancel, null)
                 .show();
     }
 

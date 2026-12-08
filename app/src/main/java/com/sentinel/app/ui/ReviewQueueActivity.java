@@ -1,5 +1,6 @@
 package com.sentinel.app.ui;
 
+import com.sentinel.app.R;
 import com.sentinel.app.data.ApiCallback;
 import com.sentinel.app.data.Models;
 
@@ -15,10 +16,10 @@ public class ReviewQueueActivity extends ListActivity<Models.Report> {
     @Override
     protected void bind(RowAdapter.Holder h, Models.Report r) {
         h.title.setText(Ui.pretty(r.category));
-        if (r.riskLevel != null) Ui.pill(h.pill, "Risk " + Ui.pretty(r.riskLevel), Ui.levelColor(this, r.riskLevel));
-        else Ui.pill(h.pill, "No forecast", Ui.levelColor(this, null));
+        if (r.riskLevel != null) Ui.pill(h.pill, getString(R.string.risk_level_short, Ui.pretty(r.riskLevel)), Ui.levelColor(this, r.riskLevel));
+        else Ui.pill(h.pill, getString(R.string.no_forecast), Ui.levelColor(this, null));
         h.subtitle.setText(r.description);
-        h.meta.setText(Ui.time(r.occurredAt) + "  ·  by " + r.reporterName
+        h.meta.setText(Ui.time(r.occurredAt) + "  ·  " + getString(R.string.by_name, r.reporterName)
                 + (r.stationName != null ? "  ·  " + r.stationName : ""));
     }
 

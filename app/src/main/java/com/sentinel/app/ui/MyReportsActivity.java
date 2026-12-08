@@ -15,15 +15,15 @@ public class MyReportsActivity extends ListActivity<Models.Report> {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         if (isFinishing()) return;
-        fab.setText("Report a crime");
+        fab.setText(R.string.tile_report);
         fab.setIconResource(R.drawable.ic_add);
         show(fab, true);
         fab.setOnClickListener(v -> startActivity(new Intent(this, ReportCrimeActivity.class)));
     }
 
-    @Override protected String title() { return "My reports"; }
+    @Override protected String title() { return getString(R.string.tile_my_reports); }
 
-    @Override protected String emptyText() { return "You haven't reported anything yet."; }
+    @Override protected String emptyText() { return getString(R.string.my_reports_empty); }
 
     @Override
     protected void bind(RowAdapter.Holder h, Models.Report r) {
@@ -31,7 +31,7 @@ public class MyReportsActivity extends ListActivity<Models.Report> {
         Ui.pill(h.pill, Ui.pretty(r.status), Ui.statusColor(this, r.status));
         h.subtitle.setText(r.description);
         String meta = Ui.time(r.createdAt) + (r.stationName != null ? "  ·  " + r.stationName : "");
-        if (r.reviewNote != null && !r.reviewNote.isEmpty()) meta += "\nStation note: " + r.reviewNote;
+        if (r.reviewNote != null && !r.reviewNote.isEmpty()) meta += "\n" + getString(R.string.station_note, r.reviewNote);
         h.meta.setText(meta);
     }
 

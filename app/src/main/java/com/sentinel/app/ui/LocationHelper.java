@@ -1,5 +1,6 @@
 package com.sentinel.app.ui;
 
+import com.sentinel.app.R;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -34,7 +35,7 @@ public class LocationHelper {
         this.activity = activity;
         this.permission = activity.registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), r -> {
             if (granted()) fetch();
-            else if (pending != null) pending.onUnavailable("Location permission was not granted");
+            else if (pending != null) pending.onUnavailable(activity.getString(com.sentinel.app.R.string.loc_no_permission));
         });
     }
 
@@ -53,7 +54,7 @@ public class LocationHelper {
     private void fetch() {
         LocationManager lm = (LocationManager) activity.getSystemService(Context.LOCATION_SERVICE);
         if (lm == null) {
-            pending.onUnavailable("No location service on this device");
+            pending.onUnavailable(activity.getString(com.sentinel.app.R.string.loc_no_service));
             return;
         }
         Location best = null;
@@ -68,13 +69,13 @@ public class LocationHelper {
         String provider = lm.isProviderEnabled(LocationManager.GPS_PROVIDER) ? LocationManager.GPS_PROVIDER
                 : lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER) ? LocationManager.NETWORK_PROVIDER : null;
         if (provider == null) {
-            pending.onUnavailable("Turn on location (GPS) and try again");
+            pending.onUnavailable(activity.getString(com.sentinel.app.R.string.loc_turn_on));
             return;
         }
         if (Build.VERSION.SDK_INT >= 30) {
             lm.getCurrentLocation(provider, null, activity.getMainExecutor(), l -> {
                 if (l != null) pending.onLocation(l.getLatitude(), l.getLongitude());
-                else pending.onUnavailable("Couldn't get a location fix yet");
+                else pending.onUnavailable(activity.getString(com.sentinel.app.R.string.loc_no_fix));
             });
         } else {
             lm.requestSingleUpdate(provider, new LocationListener() {

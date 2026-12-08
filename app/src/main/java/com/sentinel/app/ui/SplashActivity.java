@@ -45,7 +45,7 @@ public class SplashActivity extends AppCompatActivity {
         fadeUp(findViewById(R.id.footer), 650);
 
         TextView status = findViewById(R.id.status);
-        handler.postDelayed(() -> status.setText("Loading risk forecast…"), 1100);
+        handler.postDelayed(() -> status.setText(R.string.loading_forecast), 1100);
         handler.postDelayed(this::route, INTRO_MS);
     }
 

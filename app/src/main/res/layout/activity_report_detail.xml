@@ -62,6 +62,8 @@
                 android:textColor="@color/text_primary"
                 android:textSize="15sp" />
 
+            <include layout="@layout/include_photos" />
+
             <com.google.android.material.card.MaterialCardView
                 style="@style/Sentinel.Card"
                 android:layout_width="match_parent"
@@ -102,13 +104,13 @@
                     android:layout_height="56dp"
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
-                    android:text="Reject" />
+                    android:text="@string/reject" />
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_verify"
                     android:layout_width="0dp"
                     android:layout_height="56dp"
                     android:layout_weight="1"
-                    android:text="Verify → open case" />
+                    android:text="@string/verify_open_case" />
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
@@ -117,7 +119,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="12dp"
-                android:text="Open the case"
+                android:text="@string/open_the_case"
                 android:visibility="gone" />
         </LinearLayout>
     </ScrollView>

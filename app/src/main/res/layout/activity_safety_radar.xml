@@ -88,7 +88,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
-                    android:text="My location"
+                    android:text="@string/my_location"
                     app:icon="@drawable/ic_my_location" />
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_pick"
@@ -96,7 +96,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Pick on map"
+                    android:text="@string/pick_on_map"
                     app:icon="@drawable/ic_place" />
             </LinearLayout>
 
@@ -105,11 +105,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="Forecast through today" />
+                android:text="@string/forecast_through_today" />
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Expected crime by hour in this zone (red = now)"
+                android:text="@string/expected_crime_by_hour_in"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
             <com.sentinel.app.view.BarChartView
@@ -123,7 +123,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="What happens here" />
+                android:text="@string/what_happens_here" />
             <com.sentinel.app.view.BarChartView
                 android:id="@+id/categories"
                 android:layout_width="match_parent"

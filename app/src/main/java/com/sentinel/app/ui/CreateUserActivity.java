@@ -24,7 +24,7 @@ public class CreateUserActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         if (isFinishing()) return;
         setContentView(R.layout.activity_create_user);
-        setupToolbar(findViewById(R.id.toolbar), "New account", true);
+        setupToolbar(findViewById(R.id.toolbar), getString(R.string.new_account), true);
 
         MaterialAutoCompleteTextView roleInput = findViewById(R.id.input_role);
         String[] labels = new String[ROLES.length];
@@ -58,12 +58,12 @@ public class CreateUserActivity extends BaseActivity {
             u.role = role;
             u.stationId = stationId;
             if (u.fullName.isEmpty() || u.email.isEmpty() || u.password.length() < 8) {
-                Toast.makeText(this, "Name, email and a password of 8+ characters are required", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, R.string.create_user_required, Toast.LENGTH_LONG).show();
                 return;
             }
             api().createUser(u).enqueue(new ApiCallback<Models.User>(this) {
                 @Override public void onSuccess(Models.User body) {
-                    Toast.makeText(CreateUserActivity.this, "Created " + body.fullName, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(CreateUserActivity.this, getString(R.string.created_user, body.fullName), Toast.LENGTH_SHORT).show();
                     finish();
                 }
             });

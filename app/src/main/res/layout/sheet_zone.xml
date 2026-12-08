@@ -37,7 +37,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="14dp"
-        android:text="Most common crimes" />
+        android:text="@string/most_common_crimes" />
 
     <com.sentinel.app.view.BarChartView
         android:id="@+id/zone_chart"

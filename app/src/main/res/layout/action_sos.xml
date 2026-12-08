@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Red SOS button in the home toolbar. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="48dp"
+    android:paddingHorizontal="4dp">
+    <TextView
+        android:id="@+id/sos_button"
+        android:layout_width="wrap_content"
+        android:layout_height="32dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_sos"
+        android:contentDescription="@string/sos_title"
+        android:gravity="center"
+        android:paddingHorizontal="14dp"
+        android:text="@string/sos"
+        android:textColor="@android:color/white"
+        android:textStyle="bold" />
+</FrameLayout>

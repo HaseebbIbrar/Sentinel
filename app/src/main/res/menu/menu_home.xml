@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_sos" android:title="@string/sos_title"
+        app:actionLayout="@layout/action_sos" app:showAsAction="always" />
+    <item android:id="@+id/action_notifications" android:icon="@drawable/ic_bell" android:title="@string/notifications"
+        app:actionLayout="@layout/action_bell" app:showAsAction="always" />
+    <item android:id="@+id/action_change_password" android:title="@string/change_password" app:showAsAction="never" />
+    <item android:id="@+id/action_language" android:title="@string/language" app:showAsAction="never" />
     <item android:id="@+id/action_sign_out" android:icon="@drawable/ic_logout" android:title="@string/sign_out"
-        app:showAsAction="always" />
+        app:showAsAction="never" />
 </menu>

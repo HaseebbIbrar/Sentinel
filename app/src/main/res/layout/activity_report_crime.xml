@@ -24,7 +24,7 @@
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="What happened?">
+                android:hint="@string/what_happened">
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/input_category"
                     android:layout_width="match_parent"
@@ -37,7 +37,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:hint="Describe it (who, what, any details)"
+                android:hint="@string/describe_it_who_what_any"
                 app:counterEnabled="true"
                 app:counterMaxLength="2000">
                 <com.google.android.material.textfield.TextInputEditText
@@ -55,7 +55,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Where (tap the map)" />
+                android:text="@string/where_tap_the_map" />
 
             <com.google.android.material.card.MaterialCardView
                 style="@style/Sentinel.Card"
@@ -74,7 +74,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Use my location"
+                android:text="@string/use_my_location"
                 app:icon="@drawable/ic_my_location" />
 
             <com.google.android.material.textfield.TextInputLayout
@@ -82,7 +82,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:hint="Address or landmark (optional)">
+                android:hint="@string/address_or_landmark_optional">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/input_address"
                     android:layout_width="match_parent"
@@ -95,7 +95,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="When" />
+                android:text="@string/when" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -117,19 +117,50 @@
                     android:layout_weight="1" />
             </LinearLayout>
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    style="@style/Sentinel.SectionTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/photos_optional" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button_add_photos"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/add_photos" />
+            </LinearLayout>
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:scrollbars="none">
+                <LinearLayout
+                    android:id="@+id/photo_previews"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/switch_anonymous"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Report anonymously (officers won't see your name)" />
+                android:text="@string/report_anonymously_officers_won_t" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/button_submit"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="16dp"
-                android:text="Submit report" />
+                android:text="@string/submit_report" />
 
             <com.google.android.material.progressindicator.LinearProgressIndicator
                 android:id="@+id/progress"

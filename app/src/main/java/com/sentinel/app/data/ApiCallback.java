@@ -66,6 +66,6 @@ public abstract class ApiCallback<T> implements Callback<T> {
         } catch (Exception ignored) {
             // fall through
         }
-        return "Request failed (HTTP " + r.code() + ")";
+        return "HTTP " + r.code();
     }
 }

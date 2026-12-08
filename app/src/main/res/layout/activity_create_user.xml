@@ -24,7 +24,7 @@
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Role">
+                android:hint="@string/role">
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/input_role"
                     android:layout_width="match_parent"
@@ -38,7 +38,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:hint="Station">
+                android:hint="@string/station">
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/input_station"
                     android:layout_width="match_parent"
@@ -77,7 +77,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:hint="Badge number (officers)">
+                android:hint="@string/badge_number_officers">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/input_badge"
                     android:layout_width="match_parent"
@@ -90,7 +90,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:hint="Temporary password"
+                android:hint="@string/temporary_password"
                 app:endIconMode="password_toggle"
                 app:helperText="At least 8 characters; share it with the officer privately">
                 <com.google.android.material.textfield.TextInputEditText
@@ -105,7 +105,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="20dp"
-                android:text="Create account" />
+                android:text="@string/create_account_2" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

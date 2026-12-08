@@ -30,7 +30,7 @@ public class AnalyticsActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         if (isFinishing()) return;
         setContentView(R.layout.activity_analytics);
-        setupToolbar(findViewById(R.id.toolbar), "Analytics & models", true);
+        setupToolbar(findViewById(R.id.toolbar), getString(R.string.tile_analytics_models), true);
         refresh = findViewById(R.id.refresh);
         refresh.setOnRefreshListener(this::load);
         MaterialButton train = findViewById(R.id.button_train);
@@ -50,12 +50,12 @@ public class AnalyticsActivity extends BaseActivity {
     private void render(Models.Overview o) {
         GridLayout stats = findViewById(R.id.stats);
         stats.removeAllViews();
-        stat(stats, String.format(Locale.US, "%,d", o.crimeRecords), "Crime records (training data)");
-        stat(stats, String.valueOf(o.reportsPending), "Reports awaiting review");
-        stat(stats, String.valueOf(o.casesOpen), "Open cases");
-        stat(stats, String.valueOf(o.casesClosed), "Closed cases");
-        stat(stats, String.valueOf(o.officers), "Investigating officers");
-        stat(stats, String.valueOf(o.citizens), "Registered citizens");
+        stat(stats, String.format(Locale.US, "%,d", o.crimeRecords), getString(R.string.stat_records));
+        stat(stats, String.valueOf(o.reportsPending), getString(R.string.stat_pending));
+        stat(stats, String.valueOf(o.casesOpen), getString(R.string.stat_open));
+        stat(stats, String.valueOf(o.casesClosed), getString(R.string.stat_closed));
+        stat(stats, String.valueOf(o.officers), getString(R.string.stat_officers));
+        stat(stats, String.valueOf(o.citizens), getString(R.string.stat_citizens));
 
         renderModel(o.model);
 
@@ -73,7 +73,7 @@ public class AnalyticsActivity extends BaseActivity {
         List<String> dl = new ArrayList<>();
         List<Double> dv = new ArrayList<>();
         for (int d = 0; d < 7; d++) {
-            dl.add(Ui.DAYS[d].substring(0, 3));
+            dl.add(getResources().getStringArray(R.array.days_short)[d]);
             dv.add((double) o.byDayOfWeek[d]);
         }
         dayChart.setData(dl, dv, false);
@@ -100,7 +100,7 @@ public class AnalyticsActivity extends BaseActivity {
         st.removeAllViews();
         for (Models.StationStat s : o.stations) {
             TextView t = new TextView(this);
-            t.setText(String.format(Locale.US, "%s\n%d open · %d closed · %d officers · %d reports waiting",
+            t.setText(getString(R.string.station_stat,
                     s.name, s.openCases, s.closedCases, s.officers, s.pendingReports));
             t.setTextColor(getColor(R.color.text_primary));
             int p = Ui.dp(this, 10);
@@ -113,14 +113,10 @@ public class AnalyticsActivity extends BaseActivity {
         TextView model = findViewById(R.id.model);
         BarChartView k = findViewById(R.id.chart_k);
         if (m == null) {
-            model.setText("No model trained yet. There must be at least 300 crime records.");
+            model.setText(R.string.no_model);
             return;
         }
-        String text = String.format(Locale.US,
-                "Version %d · trained %s by %s (%.1f s)\n"
-                        + "Data: %,d crimes over %.0f weeks (%s → %s)\n\n"
-                        + "1) K-means hotspots: k = %d zones, chosen by the elbow method (silhouette %.3f)\n"
-                        + "2) Risk forecaster (zone × hour-of-week): error %.3f vs %.3f for a flat baseline on %,d held-out crimes from the last 4 weeks → %.1f%% better",
+        String text = getString(R.string.model_summary,
                 m.version, Ui.time(m.trainedAt), m.trainedBy, m.trainingMillis / 1000.0,
                 m.trainedRecords, m.weeksOfData, Ui.time(m.dataFrom), Ui.time(m.dataTo),
                 m.k, m.silhouette, m.forecastMae, m.baselineMae, m.testCrimes, m.improvementPct);
@@ -143,26 +139,26 @@ public class AnalyticsActivity extends BaseActivity {
 
     private void confirmTrain() {
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Retrain the models?")
-                .setMessage("Re-runs K-means (trying several k) and refits the risk forecaster on every record in the database, including newly verified citizen reports. Takes up to a minute.")
-                .setPositiveButton("Retrain", (d, w) -> train())
-                .setNegativeButton("Cancel", null)
+                .setTitle(R.string.retrain_title)
+                .setMessage(R.string.retrain_message)
+                .setPositiveButton(R.string.retrain, (d, w) -> train())
+                .setNegativeButton(R.string.cancel, null)
                 .show();
     }
 
     private void train() {
         MaterialButton b = findViewById(R.id.button_train);
         b.setEnabled(false);
-        b.setText("Training…");
+        b.setText(R.string.training);
         show(findViewById(R.id.progress), true);
         api().train().enqueue(new ApiCallback<Models.ModelSummary>(this) {
             @Override public void onSuccess(Models.ModelSummary m) {
-                Toast.makeText(AnalyticsActivity.this, "Model v" + m.version + " trained: k=" + m.k, Toast.LENGTH_LONG).show();
+                Toast.makeText(AnalyticsActivity.this, getString(R.string.model_trained, m.version, m.k), Toast.LENGTH_LONG).show();
                 load();
             }
             @Override public void onFinally() {
                 b.setEnabled(true);
-                b.setText("Retrain models on all records");
+                b.setText(R.string.retrain_models_on_all_records);
                 show(findViewById(R.id.progress), false);
             }
         });

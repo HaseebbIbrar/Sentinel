@@ -5,7 +5,11 @@ import com.sentinel.app.data.Models.*;
 import java.util.List;
 
 import retrofit2.Call;
+import okhttp3.MultipartBody;
+import okhttp3.ResponseBody;
 import retrofit2.http.Body;
+import retrofit2.http.Multipart;
+import retrofit2.http.Part;
 import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.Path;
@@ -110,4 +114,46 @@ public interface ApiService {
 
     @GET("api/chat/info")
     Call<ChatInfo> chatInfo();
+
+    // ------------------------------------------------------- notifications
+    @GET("api/notifications")
+    Call<List<Notification>> notifications();
+
+    @GET("api/notifications/unread-count")
+    Call<UnreadCount> unreadCount();
+
+    @POST("api/notifications/{id}/read")
+    Call<Notification> markRead(@Path("id") long id);
+
+    @POST("api/notifications/read-all")
+    Call<UnreadCount> markAllRead();
+
+    // -------------------------------------------------------------- photos
+    @Multipart
+    @POST("api/reports/{id}/photos")
+    Call<Photo> addReportPhoto(@Path("id") long id, @Part MultipartBody.Part file);
+
+    @Multipart
+    @POST("api/cases/{id}/photos")
+    Call<Photo> addCasePhoto(@Path("id") long id, @Part MultipartBody.Part file);
+
+    @GET("api/reports/{id}/photos")
+    Call<List<Photo>> reportPhotos(@Path("id") long id);
+
+    @GET("api/cases/{id}/photos")
+    Call<List<Photo>> casePhotos(@Path("id") long id);
+
+    @GET("api/photos/{id}")
+    Call<ResponseBody> photo(@Path("id") long id);
+
+    // ----------------------------------------------------------------- SOS
+    @POST("api/sos")
+    Call<SosResponse> sos(@Body SosRequest body);
+
+    // ----------------------------------------------------------- passwords
+    @POST("api/auth/password")
+    Call<User> changePassword(@Body ChangePassword body);
+
+    @POST("api/admin/users/{id}/password")
+    Call<User> resetPassword(@Path("id") long id, @Body ResetPassword body);
 }

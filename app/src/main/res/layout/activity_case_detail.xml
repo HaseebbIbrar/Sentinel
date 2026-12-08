@@ -77,12 +77,14 @@
                     android:layout_height="match_parent" />
             </com.google.android.material.card.MaterialCardView>
 
+            <include layout="@layout/include_photos" />
+
             <TextView
                 style="@style/Sentinel.SectionTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:text="Investigator" />
+                android:text="@string/investigator" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -100,7 +102,7 @@
                     style="@style/Widget.Material3.Button.TonalButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Assign"
+                    android:text="@string/assign"
                     android:visibility="gone" />
             </LinearLayout>
 
@@ -109,7 +111,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:text="Update status" />
+                android:text="@string/update_status" />
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/status_actions"
                 android:layout_width="match_parent"
@@ -121,11 +123,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:text="Crime-series check" />
+                android:text="@string/crime_series_check" />
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Finds past crimes of the same type within 1 km and 45 days, plus open cases in the same hotspot zone."
+                android:text="@string/finds_past_crimes_of_the"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
             <com.google.android.material.button.MaterialButton
@@ -134,7 +136,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Find linked incidents" />
+                android:text="@string/find_linked_incidents" />
             <TextView
                 android:id="@+id/similar_summary"
                 android:layout_width="match_parent"
@@ -153,7 +155,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:text="Case notes" />
+                android:text="@string/case_notes" />
             <LinearLayout
                 android:id="@+id/notes"
                 android:layout_width="match_parent"
@@ -171,7 +173,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:hint="Add a note">
+                    android:hint="@string/add_a_note">
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/input_note"
                         android:layout_width="match_parent"
@@ -183,7 +185,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
-                    android:text="Add" />
+                    android:text="@string/add" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
