@@ -74,8 +74,10 @@ Sentinel/
    **Sentinel Backend** run configuration (or `gradlew bootRun` in `backend/`). On the first start it creates the
    stations and demo accounts, imports about 60,000 crime records, and trains the first model (1–3 minutes).
    The API listens on port **8081**.
-3. **App.** Open the `Sentinel/` folder in Android Studio and run **app** on an emulator. On a real phone, tap the
-   settings icon on the sign-in screen and set the server to `http://<your PC's Wi-Fi IP>:8081/`.
+3. **App.** Open the `Sentinel/` folder in Android Studio and run **app**. By default it talks to the hosted backend
+   (`https://sentinel-backend-cemz.onrender.com/`). To use the backend on your PC instead, tap the settings icon on
+   the sign-in screen and set the server to `http://10.0.2.2:8081/` (emulator) or `http://<your PC's Wi-Fi IP>:8081/`
+   (phone on the same Wi-Fi).
 
 ### Hosting the backend online (phone use without the PC)
 
