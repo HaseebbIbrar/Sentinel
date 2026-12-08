@@ -18,5 +18,6 @@
     <string name="chat_title">Support chat</string>
     <string name="chat_hint">Ask about reports, risk, safety…</string>
     <string name="chat_send">Send</string>
+    <string name="chat_fab">Ask Sentinel</string>
     <string name="chat_model_loading">Sentinel\'s own assistant, trained from scratch on this server</string>
 </resources>

@@ -62,6 +62,9 @@ public class HomeActivity extends BaseActivity {
         grid.setAdapter(new TileAdapter(tilesFor(u.role)));
     }
 
+    @Override
+    protected boolean introduceChatButton() { return true; }
+
     static String roleLabel(String role) {
         switch (role) {
             case "OFFICER": return "Investigating Officer";

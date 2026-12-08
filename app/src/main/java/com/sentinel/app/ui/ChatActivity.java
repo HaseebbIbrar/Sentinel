@@ -42,6 +42,9 @@ public class ChatActivity extends BaseActivity {
         }
     }
 
+    @Override
+    protected boolean showChatButton() { return false; }
+
     private final List<Msg> messages = new ArrayList<>();
     private MessageAdapter adapter;
     private RecyclerView list;
