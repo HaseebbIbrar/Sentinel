@@ -58,11 +58,13 @@ public class DataBootstrap implements ApplicationRunner {
 
         // Import the historical records on first start, and refresh them (new crimes only)
         // when the active model is more than a week old, so the hotspots stay current.
+        // With no trained model yet, an earlier first import may have been cut off (a hosted server
+        // restarted mid-way), so it is topped up; already stored records are skipped.
         boolean loaded = models.loadActive();
         boolean stale = loaded && models.snapshot().get().run().trainedAt
                 .isBefore(java.time.LocalDateTime.now().minusDays(refreshDays));
         int added = 0;
-        if (importEnabled && (records.countBySource(RecordSource.OPEN_DATA) == 0 || stale)) {
+        if (importEnabled && (records.countBySource(RecordSource.OPEN_DATA) == 0 || stale || !loaded)) {
             added = importer.importRecent();
         }
 
